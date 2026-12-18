@@ -1,0 +1,133 @@
+/* Colours picked from Àlex's macOS Terminal theme */
+:root {
+  --violet: #8b6bff;   /* folders, links */
+  --cyan: #36e2ec;     /* dates, ~ */
+  --green: #4fd154;    /* ➜ */
+  --text: #f2f2f2;
+  --dim: #a8a8a8;
+  --faint: #8e8e8e;
+  --glass: rgba(28, 28, 30, 0.84);
+  --line: rgba(255, 255, 255, 0.09);
+  --mono: "SF Mono", Menlo, "JetBrains Mono", ui-monospace, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #1f2a24;
+  color: var(--text);
+  font: 17px/1.55 var(--mono);
+  padding: 64px 24px;
+}
+
+/* The satellite image sits behind the glass window. Put the file at
+   assets/img/background.jpg; without it the page falls back to a plain colour. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #1f2a24 url("../img/background.jpg") center / cover no-repeat;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
+
+.window {
+  max-width: 1080px;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  backdrop-filter: blur(24px) saturate(130%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .window { background: rgba(28, 28, 30, 0.96); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .window { background: #1c1c1e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: rgba(58, 58, 60, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  font: 600 13px/1.4 var(--sans);
+  color: rgba(255, 255, 255, 0.72);
+}
+.lights { display: flex; gap: 8px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.lights i:nth-child(2) { background: #febc2e; }
+.lights i:nth-child(3) { background: #28c840; }
+.titlebar-name { flex: 1; text-align: center; }
+.titlebar nav { display: flex; gap: 4px; }
+.titlebar nav a { padding: 10px 8px; color: rgba(255, 255, 255, 0.85); }
+
+.term { padding: 64px 72px 56px; display: flex; flex-direction: column; gap: 64px; }
+.term section { display: flex; flex-direction: column; gap: 16px; }
+.term p { margin: 0; }
+
+.cmd { font-size: 14px; color: var(--faint); }
+.g { color: var(--green); }
+.c { color: var(--cyan); }
+.v { color: var(--violet); font-weight: 700; }
+.dim { color: var(--dim); }
+.strong { font-weight: 700; }
+.dim a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(255,255,255,0.3); }
+
+h1 { margin: 0; font: 700 60px/1.05 var(--mono); color: #fff; letter-spacing: -0.01em; }
+.h2 { font-size: 32px; }
+.tagline { font-size: 26px; line-height: 1.35; color: #fff; }
+.path { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 15px; color: var(--text); }
+.path i { font-style: normal; color: var(--violet); }
+.hero .dim { font-size: 16px; max-width: 760px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 4px; font-size: 15px; font-weight: 700; color: var(--violet); }
+.links a { padding: 6px 0; }
+
+.log, .work { list-style: none; margin: 0; padding: 0; }
+.log { display: flex; flex-direction: column; gap: 12px; }
+.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 24px; }
+.log time { color: var(--cyan); }
+.log a { text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); }
+
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; }
+.work li { display: flex; flex-direction: column; gap: 4px; }
+.work li > :first-child { font-size: 21px; font-weight: 700; }
+.work .dim { font-size: 15px; }
+
+.table-wrap { overflow-x: auto; }
+.papers { width: 100%; border-collapse: separate; border-spacing: 0; }
+.papers th, .papers td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 16px; line-height: 1.45; }
+.papers thead th { font-size: 13px; font-weight: 400; color: var(--faint); border-bottom-color: rgba(255,255,255,0.18); }
+.papers tbody th { font-weight: 400; }
+.papers tbody tr:last-child > * { border-bottom: none; }
+.papers .y { width: 64px; }
+.papers .venue { width: 22%; }
+.papers .code { font-size: 14px; }
+
+.statusbar { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 28px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: var(--faint); }
+
+@media (max-width: 720px) {
+  body { padding: 0; font-size: 16px; }
+  .window { border-radius: 0; border: 0; min-height: 100vh; }
+  .titlebar { flex-wrap: wrap; }
+  .titlebar-name { text-align: left; }
+  .titlebar nav { width: 100%; justify-content: space-between; }
+  .term { padding: 36px 22px; gap: 48px; }
+  h1 { font-size: 40px; }
+  .tagline { font-size: 21px; }
+  .log li { grid-template-columns: 1fr; }
+  .work { grid-template-columns: 1fr; }
+  .papers .venue { display: none; }
+}

@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{% capture prompt %}<span class="pr"><b class="g">➜</b>  <b class="c">~</b></span>{% endcapture %}
+<section class="hero">
+  <p class="cmd">{{ prompt }} whoami</p>
+  <h1>Àlex R. Atrio</h1>
+  <p class="tagline">AI, end to end: from research to product.</p>
+  <p class="path" aria-label="What I do">
+    <span>research</span><i>▸</i><span>training</span><i>▸</i><span>benchmarking</span><i>▸</i><span>agents</span><i>▸</i><span>leading projects</span><i>▸</i><span>product</span>
+  </p>
+  <p class="dim">Senior Deep Learning Scientist and product lead at <a href="https://picampus-school.com/">Pi School</a>, Rome. Currently leading <a class="v" href="https://eve.philab.esa.int/">EVE</a>, an open-source LLM platform with ESA Φ-lab. PhD in NLP at EPFL.</p>
+  <p class="links">
+    <a href="https://github.com/{{ site.author.github }}">github/</a>
+    <a href="https://scholar.google.com/citations?user={{ site.author.scholar }}">scholar/</a>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">linkedin/</a>
+    <a href="mailto:{{ site.author.email }}">email/</a>
+  </p>
+</section>
+
+<section id="news">
+  <p class="cmd">{{ prompt }} tail news.log</p>
+  <ul class="log">
+    {% assign news = site.news | sort: "date" | reverse %}
+    {% for item in news limit: 5 %}
+    <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y-%m" }}</time><span>{% if item.short %}{{ item.short | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}{{ item.content | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="work">
+  <p class="cmd">{{ prompt }} ls work/</p>
+  <ul class="work">
+    {% for w in site.data.work %}
+    <li>
+      {% if w.url %}<a class="{% if w.soon %}c{% else %}v{% endif %}" href="{{ w.url }}">{{ w.name }}</a>{% else %}<span class="{% if w.soon %}c{% else %}v{% endif %}">{{ w.name }}{% if w.soon %} → soon{% endif %}</span>{% endif %}
+      <span class="dim">{{ w.text }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="papers">
+  <p class="cmd">{{ prompt }} cat papers.bib | head</p>
+  {% assign home_papers = site.data.papers | where: "home", true %}
+  {% include papers.html papers=home_papers %}
+  <p><a class="v strong" href="{{ '/publications/' | relative_url }}">all {{ site.data.papers.size }} papers/</a></p>
+</section>

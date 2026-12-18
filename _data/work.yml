@@ -1,0 +1,13 @@
+# Featured work on the home page. `soon: true` shows it in cyan with "→ soon".
+- name: eve/
+  text: Agentic LLM platform for Earth Observation, with ESA Φ-lab
+  url: https://github.com/eve-esa
+- name: hermes-local-stack/
+  text: A local LLM in Docker that Claude hands research and coding jobs
+  url: https://github.com/AlexRAtrio/hermes-local-stack
+- name: low-resource-mt/
+  text: Training and evaluation code from my PhD papers
+  url: https://github.com/AlexRAtrio/reg-factors
+- name: graywell
+  text: Pixel-art horde defence game in Godot
+  soon: true

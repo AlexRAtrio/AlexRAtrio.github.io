@@ -1,0 +1,11 @@
+---
+layout: default
+title: Papers
+permalink: /publications/
+---
+<section>
+  <p class="cmd"><span class="pr"><b class="g">➜</b>  <b class="c">~</b></span> cat papers.bib</p>
+  <h1 class="h2">Papers and talks</h1>
+  {% include papers.html papers=site.data.papers %}
+  <p class="dim">Also on <a class="v" href="https://scholar.google.com/citations?user={{ site.author.scholar }}">Google Scholar</a>.</p>
+</section>
