@@ -4,9 +4,9 @@
   --cyan: #36e2ec;     /* dates, ~ */
   --green: #4fd154;    /* ➜ */
   --text: #f2f2f2;
-  --dim: #a8a8a8;
-  --faint: #8e8e8e;
-  --glass: rgba(28, 28, 30, 0.84);
+  --dim: #c2c2c2;
+  --faint: #a3a3a3;
+  --glass: rgba(28, 28, 30, 0.56);
   --line: rgba(255, 255, 255, 0.09);
   --mono: "SF Mono", Menlo, "JetBrains Mono", ui-monospace, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
@@ -22,7 +22,7 @@ body {
   background: #1f2a24;
   color: var(--text);
   font: 17px/1.55 var(--mono);
-  padding: 64px 24px;
+  padding: 20px;
 }
 
 /* The satellite image sits behind the glass window. Put the file at
@@ -32,6 +32,7 @@ body {
   inset: 0;
   z-index: -1;
   background: #1f2a24 url("../img/background.jpg") center / cover no-repeat;
+  filter: brightness(1.5);
 }
 
 a { color: inherit; text-decoration: none; }
@@ -39,13 +40,13 @@ a:hover, a:focus-visible { text-decoration: underline; }
 a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
 
 .window {
-  max-width: 1080px;
+  max-width: 1440px;
   margin: 0 auto;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+  backdrop-filter: blur(8px) saturate(130%);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
@@ -74,7 +75,9 @@ a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-ra
 .titlebar nav { display: flex; gap: 4px; }
 .titlebar nav a { padding: 10px 8px; color: rgba(255, 255, 255, 0.85); }
 
-.term { padding: 64px 72px 56px; display: flex; flex-direction: column; gap: 64px; }
+.term { padding: 44px 52px 40px; display: flex; flex-direction: column; gap: 44px; }
+.top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+.top #news { padding-top: 6px; }
 .term section { display: flex; flex-direction: column; gap: 16px; }
 .term p { margin: 0; }
 
@@ -97,11 +100,11 @@ h1 { margin: 0; font: 700 60px/1.05 var(--mono); color: #fff; letter-spacing: -0
 
 .log, .work { list-style: none; margin: 0; padding: 0; }
 .log { display: flex; flex-direction: column; gap: 12px; }
-.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 24px; }
+.log li { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 18px; font-size: 16px; }
 .log time { color: var(--cyan); }
 .log a { text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); }
 
-.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; }
+.work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 36px; }
 .work li { display: flex; flex-direction: column; gap: 4px; }
 .work li > :first-child { font-size: 21px; font-weight: 700; }
 .work .dim { font-size: 15px; }
@@ -117,6 +120,11 @@ h1 { margin: 0; font: 700 60px/1.05 var(--mono); color: #fff; letter-spacing: -0
 .papers .code { font-size: 14px; }
 
 .statusbar { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 28px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: var(--faint); }
+
+@media (max-width: 1100px) {
+  .top { grid-template-columns: 1fr; gap: 44px; }
+  .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 720px) {
   body { padding: 0; font-size: 16px; }

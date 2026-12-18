@@ -31,4 +31,4 @@ exclude:
   - node_modules
 
 # Shown in the footer. Set it to match the background image you use.
-background_credit: "Background: Rome, contains modified Copernicus Sentinel data [YEAR]"
+background_credit: "Background: Rome, 14 Feb 2024. Contains modified Copernicus Sentinel data 2024"
