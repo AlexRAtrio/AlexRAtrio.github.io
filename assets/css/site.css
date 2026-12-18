@@ -162,7 +162,7 @@ h1 { margin: 0; font: 700 60px/1.05 var(--mono); color: #fff; letter-spacing: -0
 @media (prefers-reduced-motion: reduce) { .dock .tile { transition: none; } }
 
 /* macOS-like: menu bar on top, dock at the bottom centre */
-.os-mac { padding: 44px 20px 104px; }
+.os-mac { padding: 44px 20px 118px; }
 .os-mac .dock { left: 50%; bottom: 8px; transform: translateX(-50%); align-items: center; gap: 6px; padding: 6px 8px 7px; border-radius: 24px; background: rgba(70, 72, 60, 0.38); border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 10px 30px rgba(0,0,0,0.3); -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }
 .os-mac .dock .app.active::before { content: ""; position: absolute; left: 50%; bottom: -6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255,255,255,0.85); }
 .os-mac .dock .app[data-label]:hover::after, .os-mac .dock .app[data-label]:focus-visible::after { left: 50%; bottom: 72px; transform: translateX(-50%); }
@@ -229,3 +229,13 @@ h1 { margin: 0; font: 700 60px/1.05 var(--mono); color: #fff; letter-spacing: -0
 .dock .trash:hover .tile { transform: none; }
 .os-mac .dock .divider { align-self: center; height: 44px; margin: 0 6px; background: rgba(255,255,255,0.3); }
 @media (max-width: 720px) { .dock .trash, .dock .alias { display: none; } }
+
+/* Visible labels under the dock apps so each tab says where it goes */
+.dock .app { display: flex; flex-direction: column; align-items: center; }
+.dock .lbl { margin-top: 3px; font: 600 11px/1.2 var(--sans); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6); white-space: nowrap; }
+.dock .app:has(.lbl)[data-label]:hover::after, .dock .app:has(.lbl)[data-label]:focus-visible::after { display: none; }
+.os-mac .dock { align-items: flex-start; }
+.os-mac .dock .divider { align-self: stretch; height: auto; margin: 6px 6px 18px; }
+.os-mac .dock .app.active::before { bottom: -5px; }
+.dock .app:not(:has(.lbl)) .tile { margin-bottom: 16px; }
+@media (max-width: 720px) { .dock .lbl { font-size: 9px; } .os-mac, .os-ubuntu { padding-bottom: 96px; } .dock .app:not(:has(.lbl)) .tile { margin-bottom: 0; } }
