@@ -1,0 +1,15 @@
+{% assign pic = '/assets/img/portrait.jpg' | relative_url %}
+{% case site.portrait %}
+{% when "window" %}
+<figure class="pv-win" aria-label="Photo of Àlex R. Atrio">
+  <div class="pv-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>alex.jpg</span></div>
+  <img src="{{ pic }}" alt="Àlex R. Atrio giving a talk">
+</figure>
+{% when "bleed" %}
+<img class="pv-bleed" src="{{ pic }}" alt="Àlex R. Atrio giving a talk">
+{% when "icon" %}
+<a class="pv-icon" href="#photo"><img src="{{ pic }}" alt=""><span>alex.jpg</span></a>
+<div class="pv-light" id="photo" role="dialog" aria-label="Photo of Àlex R. Atrio"><a class="pv-close" href="#" aria-label="Close"></a>
+  <figure class="pv-win big"><div class="pv-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>alex.jpg</span></div><img src="{{ pic }}" alt="Àlex R. Atrio giving a talk"></figure>
+</div>
+{% endcase %}

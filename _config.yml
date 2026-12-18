@@ -6,6 +6,7 @@ lang: en
 
 # Desktop around the terminal window: mac or ubuntu
 desktop: mac
+portrait: window   # window | bleed | icon | (empty for no photo)
 
 author:
   name: Àlex R. Atrio

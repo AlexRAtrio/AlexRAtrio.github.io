@@ -14,6 +14,7 @@
 <body class="os-{{ site.desktop | default: 'mac' }}">
   <div class="backdrop" aria-hidden="true"></div>
   {% include desktop.html %}
+  {% if page.app == "terminal" and site.portrait != "bleed" %}{% include portrait.html %}{% endif %}
   <div class="window">
     <header class="titlebar">
       <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -23,6 +24,7 @@
     </header>
     <main class="term">
       {{ content }}
+      {% if page.app == "terminal" and site.portrait == "bleed" %}{% include portrait.html %}{% endif %}
     </main>
     {% if page.app == nil or page.app == "terminal" %}<footer class="statusbar">
       {% if site.background_credit %}<span>{{ site.background_credit }}</span>{% endif %}
