@@ -1,0 +1,22 @@
+Copyright (c) 2019-2026 Àlex R. Atrio
+
+Unless stated otherwise below, the design, code and text of this website are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may copy, adapt and reuse them, including commercially, as long as you
+give appropriate credit: name "Àlex R. Atrio", link to
+https://alexratrio.github.io (or this repository), say that the work is
+licensed under CC BY 4.0, and indicate if you made changes. A visible credit
+on the page or site that uses the work is expected.
+
+Not covered by this license (all rights reserved):
+- Photographs of Àlex R. Atrio (assets/img/portrait.jpg,
+  assets/img/nova_foto_cropped.jpg) and the CV (assets/pdf/CV.pdf).
+
+Third-party material, under its own terms:
+- assets/img/background.jpg contains modified Copernicus Sentinel data 2024,
+  used under the Copernicus data policy; keep the credit
+  "Contains modified Copernicus Sentinel data 2024" when reusing it.
+- Fonts (JetBrains Mono, Ubuntu) are loaded from Google Fonts under their own
+  licenses and are not part of this repository.
