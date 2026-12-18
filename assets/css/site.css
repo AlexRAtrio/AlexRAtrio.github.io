@@ -326,3 +326,12 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 .sh-line input { flex: 1; min-width: 0; padding: 6px 0; border: 0; background: none; color: #fff; font: 16px/1.4 var(--mono); caret-color: var(--green); outline: none; }
 .sh-line input::placeholder { color: rgba(255,255,255,0.28); }
 .sh-line:focus-within .pr { filter: brightness(1.15); }
+
+/* Draggable terminal window */
+@media (min-width: 721px) and (pointer: fine) {
+  .window { transform: translate(var(--dx, 0px), var(--dy, 0px)); }
+  .window .titlebar { cursor: grab; user-select: none; -webkit-user-select: none; }
+  .window.dragging { transition: none; }
+  .window.dragging .titlebar { cursor: grabbing; }
+  .window.zoom { transform: none; }
+}

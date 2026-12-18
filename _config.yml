@@ -6,6 +6,7 @@ lang: en
 
 # Desktop around the terminal window: mac or ubuntu
 desktop: mac
+goatcounter:        # GoatCounter site code (e.g. "alexratrio"); empty = no analytics
 portrait: window   # window | bleed | icon | (empty for no photo)
 
 author:

@@ -23,6 +23,8 @@
   var cwd = {{ page.app | default: "terminal" | jsonify }} === 'projects' ? 'projects' : ({{ page.app | default: "terminal" | jsonify }} === 'papers' ? 'papers' : '~');
   /* Page links come from the dock, so they stay right wherever the site is served. */
   function dock(label) { var a = document.querySelector('.dock a.app[data-label="' + label + '"]'); return a ? a.href : null; }
+  /* Count which commands get used, if GoatCounter is set up (site.goatcounter). Only the command name is sent, never what was typed after it. */
+  function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'shell/' + name, title: 'shell: ' + name, event: true }); } catch (e) {} }
   var hist = [], hi = 0;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function link(href, text) { return '<a class="v" href="' + esc(href) + '">' + esc(text) + '</a>'; }
@@ -92,7 +94,8 @@
     print('<span class="pr"><b class="g">➜</b>  <b class="c">' + (cwd === '~' ? '~' : '~/' + cwd) + '</b></span> ' + esc(t), 'echo');
     hist.push(t); hi = hist.length;
     var parts = t.split(/\s+/), cmd = parts[0].toLowerCase();
-    if (cmd === ':q!' || cmd === ':q') return print('bye, vim.');
+    if (cmd === ':q!' || cmd === ':q') { track('vim-quit'); return print('bye, vim.'); }
+    track(C[cmd] ? cmd : 'not-found');
     (C[cmd] || function () { print('zsh: command not found: ' + esc(cmd) + '. try <span class="c">help</span>', 'err'); })(parts.slice(1));
     out.lastElementChild && out.lastElementChild.scrollIntoView({ block: 'nearest' });
   }

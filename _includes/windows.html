@@ -23,8 +23,20 @@
     if (w.dataset.win === 'main') w.querySelector('.titlebar').addEventListener('dblclick', function (e) { if (!e.target.closest('a,button')) act(w, 'max'); });
   });
   document.querySelectorAll('[data-reopen]').forEach(function (f) { f.addEventListener('click', function () { var w = document.querySelector('[data-win="' + f.dataset.reopen + '"]'); if (w) restore(w); }); });
-  /* Clicking the current app in the dock brings a closed or minimized terminal back. */
   var main = document.querySelector('[data-win="main"]');
+  /* Drag the terminal by its title bar (the photo window has its own drag). */
+  if (main) {
+    var bar = main.querySelector('.titlebar'), dx = 0, dy = 0, sx, sy, bx, by, top0;
+    function mv(e) { dx = bx + e.clientX - sx; dy = Math.max(28 - top0, by + e.clientY - sy); main.style.setProperty('--dx', dx + 'px'); main.style.setProperty('--dy', dy + 'px'); }
+    function up() { main.classList.remove('dragging'); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('a,button') || main.classList.contains('zoom') || !matchMedia('(min-width: 721px) and (pointer: fine)').matches) return;
+      sx = e.clientX; sy = e.clientY; bx = dx; by = dy; top0 = main.getBoundingClientRect().top - dy; main.classList.add('dragging'); e.preventDefault();
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+    });
+    bar.addEventListener('dblclick', function () { dx = dy = 0; main.style.removeProperty('--dx'); main.style.removeProperty('--dy'); });
+  }
+  /* Clicking the current app in the dock brings a closed or minimized terminal back. */
   if (dock && main) dock.querySelectorAll('a.app.active').forEach(function (a) {
     a.addEventListener('click', function (e) { if (main.classList.contains('closed') || main.classList.contains('minimized')) { e.preventDefault(); restore(main); } });
   });
