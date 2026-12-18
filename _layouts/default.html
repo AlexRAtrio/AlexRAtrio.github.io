@@ -24,6 +24,7 @@
     </header>
     <main class="term">
       {{ content }}
+      {% include shell.html %}
       {% if page.app == "terminal" and site.portrait == "bleed" %}{% include portrait.html %}{% endif %}
     </main>
     {% if page.app == nil or page.app == "terminal" %}<footer class="statusbar">
@@ -32,7 +33,7 @@
   </div>
 {% unless page.app == nil or page.app == "terminal" %}<script>
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && !e.metaKey && !e.ctrlKey && !e.altKey) location.href = document.querySelector('.titlebar .back').href;
+  if (e.key === 'Escape' && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement.id !== 'sh-in') location.href = document.querySelector('.titlebar .back').href;
 });
 </script>{% endunless %}
 {% include windows.html %}

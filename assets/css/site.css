@@ -312,3 +312,17 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 .pv-file[hidden] { display: none; }
 .pv-file { left: auto; right: 72px; bottom: 140px; }
 @media (max-width: 720px) { .pv-file { display: none; } }
+
+/* Simulated shell */
+.shell { grid-column: 1 / -1; margin-top: 8px; font-size: 15px; }
+.sh-out { display: flex; flex-direction: column; gap: 6px; max-height: 42vh; overflow-y: auto; }
+.sh-out:empty { display: none; }
+.sh-out .sh-row { color: var(--dim); line-height: 1.6; overflow-wrap: anywhere; }
+.sh-out .sh-row.echo { color: #fff; margin-top: 6px; }
+.sh-out .sh-row.err { color: #ff8a80; }
+.sh-out .dimmed, .sh-row.dimmed { color: var(--faint); }
+.sh-pre { margin: 0; font: inherit; white-space: pre-wrap; }
+.sh-line { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.sh-line input { flex: 1; min-width: 0; padding: 6px 0; border: 0; background: none; color: #fff; font: 16px/1.4 var(--mono); caret-color: var(--green); outline: none; }
+.sh-line input::placeholder { color: rgba(255,255,255,0.28); }
+.sh-line:focus-within .pr { filter: brightness(1.15); }

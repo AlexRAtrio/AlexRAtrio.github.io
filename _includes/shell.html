@@ -1,0 +1,125 @@
+{% comment %} A small simulated shell at the bottom of the terminal window. Nothing runs on a server: every command is handled in this script. {% endcomment %}
+<section class="shell" aria-label="Interactive shell">
+  <div class="sh-out" id="sh-out" aria-live="polite"></div>
+  <form class="sh-line" id="sh-form" autocomplete="off">
+    <label for="sh-in" class="pr"><b class="g">➜</b>  <b class="c">{% if page.app == "projects" %}~/projects{% elsif page.app == "papers" %}~/papers{% else %}~{% endif %}</b></label>
+    <input id="sh-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command, or help" placeholder="type help">
+  </form>
+</section>
+{% assign news = site.news | sort: "date" | reverse %}
+<script>
+(function () {
+  var D = {
+    name: {{ site.title | jsonify }},
+    email: {{ site.author.email | jsonify }},
+    github: "https://github.com/{{ site.author.github }}",
+    scholar: "https://scholar.google.com/citations?user={{ site.author.scholar }}",
+    linkedin: "https://www.linkedin.com/in/{{ site.author.linkedin }}",
+    projects: [{% for w in site.data.work %}{ name: {{ w.name | jsonify }}, text: {{ w.text | jsonify }}, soon: {{ w.soon | default: false }}, links: {{ w.links | jsonify | default: "[]" }} }{% unless forloop.last %},{% endunless %}{% endfor %}],
+    papers: [{% for p in site.data.papers %}{ year: {{ p.year }}, title: {{ p.title | jsonify }}, venue: {{ p.venue | jsonify }}, url: {{ p.pdf | default: p.arxiv | default: p.url | jsonify }}, code: {{ p.code | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}],
+    news: [{% for n in news %}{ date: {{ n.date | date: "%Y-%m" | jsonify }}, text: {{ n.short | default: n.content | markdownify | strip_html | strip | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}]
+  };
+  var out = document.getElementById('sh-out'), form = document.getElementById('sh-form'), inp = document.getElementById('sh-in');
+  var cwd = {{ page.app | default: "terminal" | jsonify }} === 'projects' ? 'projects' : ({{ page.app | default: "terminal" | jsonify }} === 'papers' ? 'papers' : '~');
+  /* Page links come from the dock, so they stay right wherever the site is served. */
+  function dock(label) { var a = document.querySelector('.dock a.app[data-label="' + label + '"]'); return a ? a.href : null; }
+  var hist = [], hi = 0;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function link(href, text) { return '<a class="v" href="' + esc(href) + '">' + esc(text) + '</a>'; }
+  function print(html, cls) { var d = document.createElement('div'); d.className = 'sh-row' + (cls ? ' ' + cls : ''); d.innerHTML = html; out.appendChild(d); }
+  function go(url) { if (url) location.href = url; }
+  function open(url) { if (url) window.open(url, '_blank', 'noopener'); }
+  var files = { '~': ['projects/', 'papers/', 'cv.pdf', 'news.log', 'about.txt', 'contact.txt'], projects: D.projects.map(function (p) { return p.name + '/'; }), papers: ['papers.bib'] };
+  var C = {
+    help: function () { print([
+      ['whoami', 'who I am'], ['neofetch', 'the short version'], ['ls', 'list files'], ['cd projects | papers | ~', 'move around'],
+      ['cat about.txt | news.log | papers.bib', 'read a file'], ['open cv.pdf | github | scholar | linkedin', 'open a link'],
+      ['contact', 'how to reach me'], ['history', 'commands so far'], ['clear', 'clear the screen']
+    ].map(function (r) { return '<span class="c">' + esc(r[0]) + '</span><span class="dimmed"> ' + esc(r[1]) + '</span>'; }).join('<br>')); },
+    whoami: function () { print('Àlex R. Atrio. AI, end to end: research, training, evaluation, agents, product.'); },
+    neofetch: function () { print('<pre class="sh-pre"><b class="v">alex</b>@<b class="v">rome</b>\n-----------\n<b class="c">Role</b>     Senior Deep Learning Scientist, project lead\n<b class="c">At</b>       Pi School, Rome\n<b class="c">Leading</b>  EVE, open-source multi-agent platform (ESA Φ-lab)\n<b class="c">PhD</b>      NLP, EPFL (2023)\n<b class="c">Shell</b>    zsh, of course\n<b class="c">Uptime</b>   since 2019 in research</pre>'); },
+    ls: function (a) {
+      var d = (a[0] || cwd).replace(/\/$/, ''); if (d === '~' || d === '') d = '~';
+      if (d === 'projects' && cwd === 'projects') d = 'projects';
+      var f = files[d === '~' ? '~' : d]; if (!f) return print('ls: ' + esc(a[0]) + ': No such file or directory', 'err');
+      print(f.map(function (x) { return /\/$/.test(x) ? '<b class="v">' + esc(x) + '</b>' : esc(x); }).join('   '));
+    },
+    cd: function (a) {
+      var d = (a[0] || '~').replace(/\/$/, '');
+      if (d === '~' || d === '..' || d === '/') return go(dock('About and news'));
+      if (d === 'projects') return go(dock('Projects'));
+      if (d === 'papers') return go(dock('Papers'));
+      var p = D.projects.filter(function (x) { return x.name === d; })[0];
+      if (p) { cwd = 'projects'; return C.cat([d]); }
+      print('cd: no such directory: ' + esc(d), 'err');
+    },
+    cat: function (a) {
+      var f = (a[0] || '').replace(/\/$/, '');
+      if (!f) return print('cat: which file? try <span class="c">ls</span>', 'err');
+      if (f === 'about.txt') return print('Senior Deep Learning Scientist and project lead at Pi School, Rome.<br>Leading EVE, an open-source multi-agent platform with ESA Φ-lab.<br>PhD in NLP at EPFL.');
+      if (f === 'news.log') return print(D.news.map(function (n) { return '<span class="c">' + esc(n.date) + '</span>  ' + esc(n.text); }).join('<br>'));
+      if (f === 'papers.bib') return print(D.papers.map(function (p) { return '<span class="c">' + p.year + '</span>  ' + (p.url ? link(p.url, p.title) : esc(p.title)) + ' <span class="dimmed">' + esc(p.venue) + '</span>'; }).join('<br>'));
+      if (f === 'contact.txt') return C.contact();
+      if (f === 'cv.pdf') return print('cat: cv.pdf is a binary file. try <span class="c">open cv.pdf</span>', 'err');
+      var p = D.projects.filter(function (x) { return x.name === f; })[0];
+      if (p) return print('<b class="v">' + esc(p.name) + '/</b>' + (p.soon ? ' <span class="dimmed">(coming soon)</span>' : '') + '<br>' + esc(p.text) + (p.links.length ? '<br>' + p.links.map(function (l) { return link(l.url, l.label + ' ↗'); }).join('  ') : ''));
+      print('cat: ' + esc(f) + ': No such file or directory', 'err');
+    },
+    open: function (a) {
+      var t = (a[0] || '').toLowerCase();
+      var m = { 'cv.pdf': dock('CV (PDF)'), cv: dock('CV (PDF)'), github: D.github, scholar: D.scholar, linkedin: D.linkedin, projects: dock('Projects'), papers: dock('Papers') };
+      if (m[t]) { print('opening ' + esc(t) + '…'); return /^(projects|papers)$/.test(t) ? go(m[t]) : open(m[t]); }
+      print('open: try <span class="c">open cv.pdf</span>, <span class="c">github</span>, <span class="c">scholar</span> or <span class="c">linkedin</span>', 'err');
+    },
+    cv: function () { C.open(['cv.pdf']); },
+    github: function () { C.open(['github']); }, scholar: function () { C.open(['scholar']); }, linkedin: function () { C.open(['linkedin']); },
+    contact: function () { print('mail ' + link('mailto:' + D.email, D.email) + '<br>' + link(D.linkedin, 'linkedin ↗') + '  ' + link(D.github, 'github ↗') + '  ' + link(D.scholar, 'scholar ↗')); },
+    mail: function () { C.contact(); },
+    pwd: function () { print(cwd === '~' ? '/Users/alex' : '/Users/alex/' + cwd); },
+    date: function () { print(new Date().toLocaleString('en-GB', { timeZone: 'Europe/Rome', dateStyle: 'full', timeStyle: 'short' }) + ' (Rome)'); },
+    echo: function (a) { print(esc(a.join(' '))); },
+    history: function () { print(hist.map(function (h, i) { return '<span class="dimmed">' + (i + 1) + '</span>  ' + esc(h); }).join('<br>')); },
+    clear: function () { out.innerHTML = ''; },
+    exit: function () { var b = document.querySelector('[data-win="main"] [data-act="close"]'); if (b) b.click(); },
+    sudo: function () { print('nice try. this incident will be reported.', 'err'); },
+    rm: function (a) { if (a.join(' ').indexOf('-rf') > -1) { print('deleting everything…', 'err'); setTimeout(function () { print('just kidding. the papers are safe.'); }, 900); } else print('rm: permission denied', 'err'); },
+    vim: function () { print('you can check out any time you like, but you can never leave. (:q! works here.)'); },
+    emacs: function () { C.vim(); }
+  };
+  C.ll = C.ls; C.dir = C.ls; C['?'] = C.help; C.man = C.help;
+  function run(line) {
+    var t = line.trim(); if (!t) return;
+    print('<span class="pr"><b class="g">➜</b>  <b class="c">' + (cwd === '~' ? '~' : '~/' + cwd) + '</b></span> ' + esc(t), 'echo');
+    hist.push(t); hi = hist.length;
+    var parts = t.split(/\s+/), cmd = parts[0].toLowerCase();
+    if (cmd === ':q!' || cmd === ':q') return print('bye, vim.');
+    (C[cmd] || function () { print('zsh: command not found: ' + esc(cmd) + '. try <span class="c">help</span>', 'err'); })(parts.slice(1));
+    out.lastElementChild && out.lastElementChild.scrollIntoView({ block: 'nearest' });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; run(v); });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp') { if (hi > 0) { hi--; inp.value = hist[hi]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { if (hi < hist.length - 1) { hi++; inp.value = hist[hi]; } else { hi = hist.length; inp.value = ''; } e.preventDefault(); }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      var p = inp.value.split(' '), last = p[p.length - 1];
+      var pool = p.length === 1 ? Object.keys(C).filter(function (k) { return /^[a-z]/.test(k); }) : [].concat(files['~'], files.projects, ['papers.bib', 'github', 'scholar', 'linkedin', '~']);
+      var hits = pool.filter(function (x) { return x.indexOf(last) === 0; });
+      if (hits.length === 1) { p[p.length - 1] = hits[0]; inp.value = p.join(' ') + (/\/$/.test(hits[0]) ? '' : ' '); }
+      else if (hits.length > 1) print(hits.map(esc).join('   '), 'dimmed');
+    }
+    else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); C.clear(); }
+    else if (e.key === 'Escape') { if (inp.value) { inp.value = ''; e.stopPropagation(); } else inp.blur(); }
+  });
+  /* Clicking empty space in the terminal puts the cursor in the shell, unless text is being selected. */
+  document.querySelector('.term').addEventListener('click', function (e) {
+    if (e.target.closest('a,button,input,summary') || String(window.getSelection())) return;
+    if (matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
+  });
+  /* Typing anywhere starts typing in the shell. */
+  document.addEventListener('keydown', function (e) {
+    if (document.activeElement === inp || e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1 || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    inp.focus();
+  });
+})();
+</script>
