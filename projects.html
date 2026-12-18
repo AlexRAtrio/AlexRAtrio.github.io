@@ -1,0 +1,24 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+app: projects
+app_name: Projects
+window_title: "~/projects"
+---
+<section>
+  <p class="cmd"><span class="pr"><b class="g">➜</b>  <b class="c">~</b></span> ls -l projects/</p>
+  <ul class="projects">
+    {% for w in site.data.work %}
+    <li>
+      <div class="ph">
+        <svg class="folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <h2 class="{% if w.soon %}c{% else %}v{% endif %}">{{ w.name }}/{% if w.soon %} <span class="soon">coming soon</span>{% endif %}</h2>
+      </div>
+      <p>{{ w.text }}</p>
+      <p class="tags">{% for t in w.tags %}<span>{{ t }}</span>{% endfor %}</p>
+      {% if w.links %}<p class="plinks">{% for l in w.links %}<a href="{{ l.url }}">{{ l.label }} ↗</a>{% endfor %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>

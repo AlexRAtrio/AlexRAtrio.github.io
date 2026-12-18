@@ -1,13 +1,29 @@
-# Featured work on the home page. `soon: true` shows it in cyan with "→ soon".
-- name: eve/
-  text: Agentic LLM platform for Earth Observation, with ESA Φ-lab
-  url: https://github.com/eve-esa
-- name: hermes-local-stack/
-  text: A local LLM in Docker that Claude hands research and coding jobs
-  url: https://github.com/AlexRAtrio/hermes-local-stack
-- name: low-resource-mt/
-  text: Training and evaluation code from my PhD papers
-  url: https://github.com/AlexRAtrio/reg-factors
+# Projects page. `soon: true` marks something not public yet.
+- name: eve
+  title: EVE
+  text: Open-source agentic LLM platform for Earth Observation and Earth Sciences, built at Pi School with ESA Φ-lab. I lead it, from data and continued pretraining to evaluation, retrieval, agents and the product around them.
+  tags: [LLMs, agents, RAG, evaluation, product]
+  links:
+    - { label: site, url: "https://eve.philab.esa.int/" }
+    - { label: code, url: "https://github.com/eve-esa" }
+    - { label: paper, url: "https://aclanthology.org/2026.acl-industry.72/" }
+- name: hermes-local-stack
+  title: hermes-local-stack
+  text: A local LLM on my own PC that Claude delegates web research and small code jobs to, over MCP, inside an isolated Docker sandbox, with a web console.
+  tags: [agents, MCP, local LLMs, Docker]
+  links:
+    - { label: code, url: "https://github.com/AlexRAtrio/hermes-local-stack" }
+- name: low-resource-mt
+  title: Low-resource machine translation
+  text: My PhD at EPFL and HEIG-VD on making neural MT work with little data, through regularization, batch size, training schedules and simplified pipelines.
+  tags: [research, NMT, regularization]
+  links:
+    - { label: reg-factors, url: "https://github.com/AlexRAtrio/reg-factors" }
+    - { label: simplified-pipeline, url: "https://github.com/AlexRAtrio/simplified-pipeline" }
+    - { label: many-to-many, url: "https://github.com/AlexRAtrio/many-to-many" }
+    - { label: thesis, url: "http://infoscience.epfl.ch/record/305932" }
 - name: graywell
-  text: Pixel-art horde defence game in Godot
+  title: Graywell
+  text: A real-time pixel-art horde defence game in Godot 4, where the raiders can lose their nerve.
+  tags: [game, Godot]
   soon: true

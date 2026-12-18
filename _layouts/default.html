@@ -17,13 +17,7 @@
   <div class="window">
     <header class="titlebar">
       <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-      <a class="titlebar-name" href="{{ '/' | relative_url }}">alexratrio — -zsh</a>
-      <nav aria-label="Main">
-        <a href="{{ '/#news' | relative_url }}">news</a>
-        <a href="{{ '/#work' | relative_url }}">work</a>
-        <a href="{{ '/publications/' | relative_url }}">papers</a>
-        <a href="{{ '/assets/pdf/CV.pdf' | relative_url }}">cv</a>
-      </nav>
+      <span class="titlebar-name">{{ page.window_title | default: "alexratrio — -zsh" }}</span>
       <span class="ucontrols" aria-hidden="true"><i>–</i><i>□</i><i class="x">×</i></span>
     </header>
     <main class="term">
