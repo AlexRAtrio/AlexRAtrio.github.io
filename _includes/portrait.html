@@ -1,8 +1,8 @@
 {% assign pic = '/assets/img/portrait.jpg' | relative_url %}
 {% case site.portrait %}
 {% when "window" %}
-<figure class="pv-win drag" aria-label="Photo of Àlex R. Atrio">
-  <div class="pv-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>alex.jpg</span></div>
+<figure class="pv-win drag" data-win="photo" aria-label="Photo of Àlex R. Atrio">
+  <div class="pv-bar"><span class="lights"><button type="button" data-act="close" aria-label="Close photo"></button><button type="button" data-act="min" aria-label="Minimize photo"></button><button type="button" data-act="max" aria-label="Zoom photo"></button></span><span>alex.jpg</span></div>
   <img src="{{ pic }}" alt="Àlex R. Atrio giving a talk">
 </figure>
 <script>
@@ -12,7 +12,7 @@
   function move(e) { win.style.left = Math.max(0, Math.min(innerWidth - 60, ox + e.clientX - sx)) + 'px'; win.style.top = Math.max(28, Math.min(innerHeight - 40, oy + e.clientY - sy)) + 'px'; }
   function up() { win.classList.remove('dragging'); removeEventListener('pointermove', move); removeEventListener('pointerup', up); }
   win.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || e.target.closest('button') || win.classList.contains('zoom')) return;
     var r = win.getBoundingClientRect();
     win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.left = r.left + 'px'; win.style.top = r.top + 'px';
     sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;

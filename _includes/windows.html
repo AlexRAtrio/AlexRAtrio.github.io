@@ -1,0 +1,30 @@
+<script>
+/* macOS-style window buttons: close, minimize (to the dock) and zoom. */
+(function () {
+  var dock = document.querySelector('.dock');
+  function restore(w) { w.classList.remove('closed', 'minimized'); var t = dock && dock.querySelector('[data-restore="' + w.dataset.win + '"]'); if (t) t.remove(); }
+  function act(w, a) {
+    if (a === 'max') { w.classList.toggle('zoom'); if (w.dataset.win === 'main') document.body.classList.toggle('zoomed'); return; }
+    w.classList.remove('zoom'); if (w.dataset.win === 'main') document.body.classList.remove('zoomed');
+    w.classList.add(a === 'close' ? 'closed' : 'minimized');
+    if (a === 'min' && w.dataset.win === 'photo' && dock) {
+      var img = w.querySelector('img'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'app min-thumb'; b.dataset.restore = 'photo'; b.dataset.label = 'alex.jpg';
+      b.innerHTML = '<span class="tile"><img src="' + img.src + '" alt=""></span><span class="sr">Restore photo</span>';
+      b.addEventListener('click', function () { restore(w); });
+      dock.appendChild(b);
+    }
+  }
+  document.querySelectorAll('[data-win]').forEach(function (w) {
+    w.querySelectorAll('.lights button').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); act(w, b.dataset.act); });
+    });
+    if (w.dataset.win === 'main') w.querySelector('.titlebar').addEventListener('dblclick', function (e) { if (!e.target.closest('a,button')) act(w, 'max'); });
+  });
+  /* Clicking the current app in the dock brings a closed or minimized terminal back. */
+  var main = document.querySelector('[data-win="main"]');
+  if (dock && main) dock.querySelectorAll('a.app.active').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (main.classList.contains('closed') || main.classList.contains('minimized')) { e.preventDefault(); restore(main); } });
+  });
+})();
+</script>

@@ -15,9 +15,9 @@
   <div class="backdrop" aria-hidden="true"></div>
   {% include desktop.html %}
   {% if page.app == "terminal" and site.portrait != "bleed" %}{% include portrait.html %}{% endif %}
-  <div class="window">
+  <div class="window" data-win="main">
     <header class="titlebar">
-      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="lights"><button type="button" data-act="close" aria-label="Close window"></button><button type="button" data-act="min" aria-label="Minimize window"></button><button type="button" data-act="max" aria-label="Zoom window"></button></span>
       {% unless page.app == nil or page.app == "terminal" %}<a class="back" href="{{ '/' | relative_url }}" title="Back home (Esc)"><span class="arrow" aria-hidden="true">←</span> home <kbd>esc</kbd></a>{% endunless %}
       <span class="titlebar-name">{{ page.window_title | default: "alexratrio — -zsh" }}</span>
       <span class="ucontrols" aria-hidden="true"><i>–</i><i>□</i><i class="x">×</i></span>
@@ -35,5 +35,6 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape' && !e.metaKey && !e.ctrlKey && !e.altKey) location.href = document.querySelector('.titlebar .back').href;
 });
 </script>{% endunless %}
+{% include windows.html %}
 </body>
 </html>
