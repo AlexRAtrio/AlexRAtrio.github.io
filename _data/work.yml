@@ -24,7 +24,7 @@
     - { label: thesis, url: "http://infoscience.epfl.ch/record/305932" }
 - name: poetry-lms
   title: Poetry language models
-  text: Language models that write poems with a human in the loop, built at HEIG-VD: constrained language models for interactive poem generation, and GPoeT, a model trained for rhyme generation on synthetic data.
+  text: "Language models that write poems with a human in the loop, built at HEIG-VD: constrained language models for interactive poem generation, and GPoeT, a model trained for rhyme generation on synthetic data."
   tags: [research, language models, generation, creativity]
   links:
     - { label: code, url: "https://github.com/heig-iict-ida/crpo" }
