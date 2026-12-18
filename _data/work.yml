@@ -22,6 +22,15 @@
     - { label: simplified-pipeline, url: "https://github.com/AlexRAtrio/simplified-pipeline" }
     - { label: many-to-many, url: "https://github.com/AlexRAtrio/many-to-many" }
     - { label: thesis, url: "http://infoscience.epfl.ch/record/305932" }
+- name: poetry-lms
+  title: Poetry language models
+  text: Language models that write poems with a human in the loop, built at HEIG-VD: constrained language models for interactive poem generation, and GPoeT, a model trained for rhyme generation on synthetic data.
+  tags: [research, language models, generation, creativity]
+  links:
+    - { label: code, url: "https://github.com/heig-iict-ida/crpo" }
+    - { label: GPoeT, url: "https://aclanthology.org/2023.latechclfl-1.2/" }
+    - { label: LREC paper, url: "https://aclanthology.org/2022.lrec-1.377/" }
+    - { label: talk, url: "https://www.youtube.com/watch?v=bnwfk3binGE" }
 - name: graywell
   title: Graywell
   text: A real-time pixel-art horde defence game in Godot 4, where the raiders can lose their nerve.

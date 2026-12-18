@@ -1,22 +1,18 @@
 # All papers, newest first. `home: true` marks a paper for the home page.
-# Links shown after the title: pdf, arxiv, code, models, video, bib (all optional).
+# Links after the title: one of pdf or arxiv, then code, models, video. Only public code.
 - year: 2026
   title: "EVE: A Domain-Specific LLM Framework for Earth Intelligence"
   venue: ACL Industry
   url: https://aclanthology.org/2026.acl-industry.72/
   pdf: https://aclanthology.org/2026.acl-industry.72.pdf
-  arxiv: https://arxiv.org/abs/2604.13071
   code: https://github.com/eve-esa
   models: https://huggingface.co/eve-esa
-  bib: https://aclanthology.org/2026.acl-industry.72.bib
   home: true
 - year: 2025
   title: Optimizing the Training Schedule of Multilingual NMT using Reinforcement Learning
   venue: MT Summit
   url: https://aclanthology.org/2025.mtsummit-1.6/
   pdf: https://aclanthology.org/2025.mtsummit-1.6.pdf
-  arxiv: https://arxiv.org/abs/2410.06118
-  bib: https://aclanthology.org/2025.mtsummit-1.6.bib
   home: true
 - year: 2024
   title: Can the Variation of Model Weights be used as a Criterion for Self-Paced Multilingual NMT?
@@ -36,41 +32,35 @@
   url: https://aclanthology.org/2023.loresmt-1.4/
   pdf: https://aclanthology.org/2023.loresmt-1.4.pdf
   code: https://github.com/AlexRAtrio/simplified-pipeline
-  bib: https://aclanthology.org/2023.loresmt-1.4.bib
 - year: 2023
   title: "GPoeT: a Language Model Trained for Rhyme Generation on Synthetic Data"
   venue: LaTeCH-CLfL
   url: https://aclanthology.org/2023.latechclfl-1.2/
   pdf: https://aclanthology.org/2023.latechclfl-1.2.pdf
   code: https://github.com/heig-iict-ida/crpo
-  bib: https://aclanthology.org/2023.latechclfl-1.2.bib
 - year: 2022
   title: Constrained Language Models for Interactive Poem Generation
   venue: LREC
   url: https://aclanthology.org/2022.lrec-1.377/
   pdf: https://aclanthology.org/2022.lrec-1.377.pdf
   code: https://github.com/heig-iict-ida/crpo
-  bib: https://aclanthology.org/2022.lrec-1.377.bib
 - year: 2022
   title: On the Interaction of Regularization Factors in Low-resource Neural Machine Translation
   venue: EAMT
   url: https://aclanthology.org/2022.eamt-1.14/
   pdf: https://aclanthology.org/2022.eamt-1.14.pdf
   code: https://github.com/AlexRAtrio/reg-factors
-  bib: https://aclanthology.org/2022.eamt-1.14.bib
 - year: 2021
   title: Small Batch Sizes Improve Training of Low-Resource Neural MT
   venue: ICON
   url: https://aclanthology.org/2021.icon-main.4/
   pdf: https://aclanthology.org/2021.icon-main.4.pdf
-  bib: https://aclanthology.org/2021.icon-main.4.bib
   home: true
 - year: 2021
   title: The IICT-Yverdon System for the WMT 2021 Unsupervised MT and Very Low Resource Supervised MT Task
   venue: WMT
   url: https://aclanthology.org/2021.wmt-1.103/
   pdf: https://aclanthology.org/2021.wmt-1.103.pdf
-  bib: https://aclanthology.org/2021.wmt-1.103.bib
 - year: 2020
   title: "Interactive Poem Generation: when Language Models support Human Creativity"
   venue: SwissText-KONVENS (talk)
