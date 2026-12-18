@@ -4,6 +4,9 @@ url: https://alexratrio.github.io
 baseurl: ""
 lang: en
 
+# Desktop around the terminal window: mac or ubuntu
+desktop: mac
+
 author:
   name: Àlex R. Atrio
   email: alexratrio@gmail.com
