@@ -1,10 +1,26 @@
 {% assign pic = '/assets/img/portrait.jpg' | relative_url %}
 {% case site.portrait %}
 {% when "window" %}
-<figure class="pv-win" aria-label="Photo of Àlex R. Atrio">
+<figure class="pv-win drag" aria-label="Photo of Àlex R. Atrio">
   <div class="pv-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>alex.jpg</span></div>
   <img src="{{ pic }}" alt="Àlex R. Atrio giving a talk">
 </figure>
+<script>
+(function () {
+  var win = document.querySelector('.pv-win.drag'); if (!win) return;
+  var bar = win.querySelector('.pv-bar'), sx, sy, ox, oy;
+  function move(e) { win.style.left = Math.max(0, Math.min(innerWidth - 60, ox + e.clientX - sx)) + 'px'; win.style.top = Math.max(28, Math.min(innerHeight - 40, oy + e.clientY - sy)) + 'px'; }
+  function up() { win.classList.remove('dragging'); removeEventListener('pointermove', move); removeEventListener('pointerup', up); }
+  win.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    var r = win.getBoundingClientRect();
+    win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.left = r.left + 'px'; win.style.top = r.top + 'px';
+    sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+    win.classList.add('dragging'); e.preventDefault();
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+  });
+})();
+</script>
 {% when "bleed" %}
 <img class="pv-bleed" src="{{ pic }}" alt="Àlex R. Atrio giving a talk">
 {% when "icon" %}

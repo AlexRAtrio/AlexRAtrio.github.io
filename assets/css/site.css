@@ -275,3 +275,8 @@ h1 { margin: 0; font: 700 60px/1.05 var(--mono); color: #fff; letter-spacing: -0
 .pv-light .pv-win.big { position: relative; right: auto; bottom: auto; width: min(420px, 86vw); transform: none; }
 @media (max-width: 1100px) { .pv-win, .pv-icon { display: none; } }
 @media (max-width: 720px) { .pv-bleed { display: none; } }
+.pv-win.drag { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; right: 56px; bottom: 112px; }
+.pv-win.drag img { pointer-events: none; -webkit-user-drag: none; }
+.pv-win.dragging { cursor: grabbing; transform: none; box-shadow: 0 32px 80px rgba(0,0,0,0.6); }
+.statusbar { position: relative; z-index: 1; }
+.statusbar { justify-content: flex-start; }
