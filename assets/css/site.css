@@ -239,3 +239,18 @@ h1 { margin: 0; font: 700 60px/1.05 var(--mono); color: #fff; letter-spacing: -0
 .os-mac .dock .app.active::before { bottom: -5px; }
 .dock .app:not(:has(.lbl)) .tile { margin-bottom: 16px; }
 @media (max-width: 720px) { .dock .lbl { font-size: 9px; } .os-mac, .os-ubuntu { padding-bottom: 96px; } .dock .app:not(:has(.lbl)) .tile { margin-bottom: 0; } }
+
+/* Back-home control in the titlebar of the app pages (Esc does the same) */
+.titlebar .back { position: absolute; left: 92px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #fff; font: 600 13px/1.2 var(--mono); text-decoration: none; }
+.titlebar .back:hover, .titlebar .back:focus-visible { background: rgba(139,107,255,0.3); border-color: var(--violet); }
+.titlebar .back kbd { font: 500 11px/1 var(--sans); padding: 2px 5px; border-radius: 4px; background: rgba(255,255,255,0.14); color: var(--dim); }
+.titlebar { position: relative; }
+.os-ubuntu .titlebar .back { left: 14px; }
+.os-ubuntu .titlebar-name { padding-left: 110px; }
+@media (max-width: 720px) { .titlebar .back { position: static; transform: none; margin-left: 8px; } .titlebar .back kbd { display: none; } }
+
+/* Quieter background credit, home only */
+.statusbar { justify-content: flex-end; padding: 6px 28px; border-top: 0; font-size: 11px; color: rgba(255,255,255,0.38); }
+.plinks a + a { margin-left: 6px; }
+.papers .plinks { margin-left: 6px; white-space: normal; }
+.titlebar .back .arrow { font: 700 16px/1 var(--sans); }

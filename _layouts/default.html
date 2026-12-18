@@ -17,16 +17,21 @@
   <div class="window">
     <header class="titlebar">
       <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      {% unless page.app == nil or page.app == "terminal" %}<a class="back" href="{{ '/' | relative_url }}" title="Back home (Esc)"><span class="arrow" aria-hidden="true">←</span> home <kbd>esc</kbd></a>{% endunless %}
       <span class="titlebar-name">{{ page.window_title | default: "alexratrio — -zsh" }}</span>
       <span class="ucontrols" aria-hidden="true"><i>–</i><i>□</i><i class="x">×</i></span>
     </header>
     <main class="term">
       {{ content }}
     </main>
-    <footer class="statusbar">
-      <span>Rome, Italy</span>
+    {% if page.app == nil or page.app == "terminal" %}<footer class="statusbar">
       {% if site.background_credit %}<span>{{ site.background_credit }}</span>{% endif %}
-    </footer>
+    </footer>{% endif %}
   </div>
+{% unless page.app == nil or page.app == "terminal" %}<script>
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !e.metaKey && !e.ctrlKey && !e.altKey) location.href = document.querySelector('.titlebar .back').href;
+});
+</script>{% endunless %}
 </body>
 </html>
