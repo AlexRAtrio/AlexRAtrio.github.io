@@ -6,6 +6,8 @@
   links:
     - { label: site, url: "https://eve.philab.esa.int/" }
     - { label: code, url: "https://github.com/eve-esa" }
+    - { label: models, url: "https://huggingface.co/models?author=eve-esa" }
+    - { label: data, url: "https://huggingface.co/datasets?author=eve-esa" }
     - { label: paper, url: "https://aclanthology.org/2026.acl-industry.72/" }
 - name: hermes-local-stack
   title: hermes-local-stack
