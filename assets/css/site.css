@@ -335,3 +335,8 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
   .window.dragging .titlebar { cursor: grabbing; }
   .window.zoom { transform: none; }
 }
+
+/* Paper titles are the links (to the pdf where there is one) */
+.papers a.ptitle { color: #fff; text-decoration: underline; text-decoration-color: rgba(139,107,255,0.7); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.papers a.ptitle::after { content: " ↗"; color: var(--violet); font-size: 0.85em; }
+.papers a.ptitle:hover, .papers a.ptitle:focus-visible { color: var(--violet); text-decoration-color: var(--violet); }

@@ -1,4 +1,4 @@
-{% assign kinds = "pdf,arxiv,code,models,video" | split: "," %}
+{% assign kinds = "code,models,video" | split: "," %}
 <div class="table-wrap">
 <table class="papers">
   <thead><tr><th scope="col" class="y">year</th><th scope="col">title</th><th scope="col" class="venue">venue</th></tr></thead>
@@ -6,7 +6,7 @@
     {% for p in include.papers %}
     <tr>
       <td class="y c">{{ p.year }}</td>
-      <th scope="row">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}<span class="plinks">{% for k in kinds %}{% if p[k] %}<a class="v code" href="{{ p[k] }}">[{% if k == "arxiv" %}arXiv{% else %}{{ k }}{% endif %}]</a>{% endif %}{% endfor %}</span></th>
+      <th scope="row">{% assign main = p.pdf | default: p.arxiv | default: p.url %}{% if main %}<a class="ptitle" href="{{ main }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}<span class="plinks">{% for k in kinds %}{% if p[k] %}<a class="v code" href="{{ p[k] }}">[{% if k == "arxiv" %}arXiv{% else %}{{ k }}{% endif %}]</a>{% endif %}{% endfor %}</span></th>
       <td class="venue dim">{{ p.venue }}</td>
     </tr>
     {% endfor %}
