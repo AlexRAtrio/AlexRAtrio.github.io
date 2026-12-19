@@ -1,7 +1,7 @@
 # Projects page. `soon: true` marks something not public yet.
 - name: eve
   title: EVE
-  text: Open-source agentic LLM platform for Earth Observation and Earth Sciences, built at Pi School with ESA Φ-lab. I lead it, from data and continued pretraining to evaluation, retrieval, agents and the product around them.
+  text: Open-source agentic LLM platform for Earth Observation and Earth Sciences, built at Pi School with ESA Φ-lab, in collaboration with Mistral. I lead it, from data and continued pretraining to evaluation, retrieval, agents and the product around them.
   tags: [LLMs, agents, RAG, evaluation, product]
   links:
     - { label: site, url: "https://eve.philab.esa.int/" }
