@@ -20,6 +20,7 @@
   text: My PhD at EPFL and HEIG-VD on making neural MT work with little data, through regularization, batch size, training schedules and simplified pipelines.
   tags: [research, NMT, regularization]
   links:
+    - { label: phd, url: "https://github.com/AlexRAtrio/phd" }
     - { label: reg-factors, url: "https://github.com/AlexRAtrio/reg-factors" }
     - { label: simplified-pipeline, url: "https://github.com/AlexRAtrio/simplified-pipeline" }
     - { label: many-to-many, url: "https://github.com/AlexRAtrio/many-to-many" }

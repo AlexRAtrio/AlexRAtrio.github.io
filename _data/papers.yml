@@ -24,7 +24,7 @@
   title: Regularization Techniques for Low-Resource Machine Translation
   venue: PhD thesis, EPFL
   url: http://infoscience.epfl.ch/record/305932
-  code: https://github.com/AlexRAtrio/many-to-many
+  code: https://github.com/AlexRAtrio/phd
   home: true
 - year: 2023
   title: A Simplified Training Pipeline for Low-Resource and Unsupervised Machine Translation
@@ -55,12 +55,14 @@
   venue: ICON
   url: https://aclanthology.org/2021.icon-main.4/
   pdf: https://aclanthology.org/2021.icon-main.4.pdf
+  code: https://github.com/AlexRAtrio/phd/tree/main/batch-size
   home: true
 - year: 2021
   title: The IICT-Yverdon System for the WMT 2021 Unsupervised MT and Very Low Resource Supervised MT Task
   venue: WMT
   url: https://aclanthology.org/2021.wmt-1.103/
   pdf: https://aclanthology.org/2021.wmt-1.103.pdf
+  code: https://github.com/AlexRAtrio/phd/tree/main/wmt21
 - year: 2020
   title: "Interactive Poem Generation: when Language Models support Human Creativity"
   venue: SwissText-KONVENS (talk)
