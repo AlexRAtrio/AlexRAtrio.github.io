@@ -21,9 +21,9 @@
   tags: [research, NMT, regularization]
   links:
     - { label: phd, url: "https://github.com/AlexRAtrio/phd" }
-    - { label: reg-factors, url: "https://github.com/AlexRAtrio/reg-factors" }
-    - { label: simplified-pipeline, url: "https://github.com/AlexRAtrio/simplified-pipeline" }
-    - { label: many-to-many, url: "https://github.com/AlexRAtrio/many-to-many" }
+    - { label: reg-factors, url: "https://github.com/AlexRAtrio/phd/tree/main/reg-factors" }
+    - { label: simplified-pipeline, url: "https://github.com/AlexRAtrio/phd/tree/main/simplified-pipeline" }
+    - { label: many-to-many, url: "https://github.com/AlexRAtrio/phd/tree/main/many-to-many" }
     - { label: thesis, url: "http://infoscience.epfl.ch/record/305932" }
 - name: poetry-lms
   title: Poetry language models

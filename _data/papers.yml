@@ -31,7 +31,7 @@
   venue: LoResMT
   url: https://aclanthology.org/2023.loresmt-1.4/
   pdf: https://aclanthology.org/2023.loresmt-1.4.pdf
-  code: https://github.com/AlexRAtrio/simplified-pipeline
+  code: https://github.com/AlexRAtrio/phd/tree/main/simplified-pipeline
 - year: 2023
   title: "GPoeT: a Language Model Trained for Rhyme Generation on Synthetic Data"
   venue: LaTeCH-CLfL
@@ -49,7 +49,7 @@
   venue: EAMT
   url: https://aclanthology.org/2022.eamt-1.14/
   pdf: https://aclanthology.org/2022.eamt-1.14.pdf
-  code: https://github.com/AlexRAtrio/reg-factors
+  code: https://github.com/AlexRAtrio/phd/tree/main/reg-factors
 - year: 2021
   title: Small Batch Sizes Improve Training of Low-Resource Neural MT
   venue: ICON
