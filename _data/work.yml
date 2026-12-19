@@ -31,6 +31,7 @@
   tags: [research, language models, generation, creativity]
   links:
     - { label: code, url: "https://github.com/heig-iict-ida/crpo" }
+    - { label: notebooks, url: "https://github.com/AlexRAtrio/phd/tree/main/poetry-lms" }
     - { label: GPoeT, url: "https://aclanthology.org/2023.latechclfl-1.2/" }
     - { label: LREC paper, url: "https://aclanthology.org/2022.lrec-1.377/" }
     - { label: talk, url: "https://www.youtube.com/watch?v=bnwfk3binGE" }
