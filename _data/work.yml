@@ -37,4 +37,5 @@
   title: Graywell
   text: A real-time pixel-art horde defence game in Godot 4, where the raiders can lose their nerve.
   tags: [game, Godot]
-  soon: true
+  links:
+    - { label: code, url: "https://github.com/AlexRAtrio/graywell" }
