@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Àlex R. Atrio, PhD - CV</title>
+<meta name="author" content="Àlex R. Atrio">
+<style>
+@font-face { font-family: "JBM"; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JBM"; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "JBM"; src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+@font-face { font-family: "InterW"; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "InterW"; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "InterW"; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+@font-face { font-family: "InterW"; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "InterW"; src: url("fonts/inter-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+/* Site palette (assets/css/site.css), darkened where it sits on white paper so it stays readable */
+:root {
+  --violet: #8b6bff;      /* site colour, used on the dark header */
+  --violet-ink: #5b3fd6;  /* same hue, 6:1 on white */
+  --cyan: #36e2ec;        /* site colour, dark header only */
+  --teal-ink: #0b7480;    /* dates on white */
+  --green: #4fd154;
+  --green-ink: #2a9a30;
+  --ink: #1d1d1f;
+  --dim: #4a4a4f;
+  --rule: #e3e1ea;
+  --mono: "JBM", "DejaVu Sans Mono", monospace;
+  --sans: "InterW", "Helvetica Neue", Arial, sans-serif;
+}
+@page { size: A4; margin: 12mm 15mm 12mm 11mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--ink); font: 9.6pt/1.42 var(--sans); }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+
+/* ---------- header: a terminal window over the Sentinel-2 image of Rome ---------- */
+.window {
+  border-radius: 9px; overflow: hidden;
+  border: 1px solid #2c2c30;
+  background: #1c1c1e;
+}
+.titlebar { height: 20px; background: rgba(58,58,60,.92); border-bottom: 1px solid rgba(0,0,0,.5);
+  display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.titlebar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; display: block; }
+.titlebar i:nth-child(2) { background: #febc2e; }
+.titlebar i:nth-child(3) { background: #28c840; }
+.term { background: #1c1c1e; padding: 13px 18px 14px; color: #f2f2f2; }
+.prompt { display: flex; align-items: baseline; gap: 9px; }
+.chev { flex: none; width: 7px; height: 7px; border-top: 2.2px solid var(--green); border-right: 2.2px solid var(--green);
+  transform: rotate(45deg); position: relative; top: -2px; }
+h1 { margin: 0; font: 700 21pt/1.1 var(--sans); letter-spacing: -.01em; }
+.headline { margin-top: 5px; font: 500 10.5pt/1.35 var(--mono); color: #d9d2ff; }
+.tagline { margin-top: 3px; font: 400 8.6pt/1.4 var(--mono); color: #c2c2c2; }
+.tagline b { color: var(--cyan); font-weight: 500; }
+.contact { margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14);
+  font: 400 8.4pt/1.5 var(--mono); color: #e6e6e6; }
+.contact .sep { color: var(--violet); padding: 0 5px; }
+.worked .sep { color: var(--violet); padding: 0 5px; }
+.worked { margin-top: 2px; font: 400 8.4pt/1.5 var(--mono); color: #c2c2c2; }
+
+/* ---------- sections ---------- */
+section { margin-top: 13px; }
+h2 { break-after: avoid; page-break-after: avoid; margin: 0 0 6px; display: flex; align-items: center; gap: 8px;
+  font: 700 10.5pt/1.2 var(--mono); color: var(--violet-ink); letter-spacing: .02em; }
+h2 .chev { border-color: var(--green-ink); width: 6px; height: 6px; top: 0; border-width: 2px; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+ul { margin: 0; padding-left: 15px; }
+li { margin: 1.5px 0; }
+li::marker { color: var(--violet-ink); }
+ul ul { margin-top: 1px; }
+ul ul li::marker { content: "– "; color: #9a9aa2; }
+
+.role { margin-top: 8px; break-inside: avoid; }
+.role:first-of-type { margin-top: 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.org { font-weight: 700; font-size: 10.2pt; }
+.where { color: var(--dim); font-size: 8.8pt; }
+.title { font-weight: 500; color: var(--violet-ink); }
+.date { font: 500 8.6pt/1.3 var(--mono); color: var(--teal-ink); white-space: nowrap; }
+.role ul { margin-top: 3px; }
+
+.skills { display: grid; grid-template-columns: 74px 1fr; row-gap: 2px; column-gap: 10px; }
+.skills dt { font: 500 8.6pt/1.5 var(--mono); color: var(--teal-ink); }
+.skills dd { margin: 0; }
+.dim { color: var(--dim); }
+.note { margin-top: 4px; color: var(--dim); }
+.pubs li { margin: 2.5px 0; }
+.venue { font: 500 8.4pt var(--mono); color: var(--teal-ink); white-space: nowrap; }
+
+/* v2 hierarchy */
+body { font-size: 9.4pt; line-height: 1.4; }
+b { font-weight: 700; }
+.nw { white-space: nowrap; }
+.summary li { margin: 2px 0; }
+.org { font-size: 11pt; }
+.title { font-size: 9.8pt; font-weight: 600; }
+.proj { margin: 7px 0 1px; font-size: 10pt; display: flex; align-items: baseline; gap: 8px; }
+.proj b { color: var(--ink); }
+.proj-meta { font: italic 400 8.8pt/1.3 var(--sans); color: var(--dim); }
+.detail { margin-top: 2px; }
+.detail li { font-size: 9.2pt; color: #2e2e33; }
+.detail li b { color: var(--ink); }
+.detail ul li { font-size: 9pt; }
+.skills dd b { font-weight: 600; }
+.pubs { list-style: none; padding-left: 0; }
+.pubs li, .awards li { display: grid; grid-template-columns: 104px 1fr; column-gap: 10px; margin: 3px 0; }
+.awards { list-style: none; padding-left: 0; }
+.pubs .venue, .awards .venue { padding-top: 1px; }
+
+.auth { display: block; font-size: 8.8pt; color: var(--dim); }
+.award { color: var(--green-ink); font-size: 8.8pt; }
+.interests { font-style: italic; color: #2e2e33; }
+
+/* v3: one bullet style, two text edges (headings/labels at the margin, bullet text indented) */
+ul, ul.pubs, ul.awards { list-style: none; padding-left: 13px; margin: 2px 0 0; }
+li, .pubs li, .awards li { display: block; position: relative; margin: 2px 0; }
+li::before { content: ""; position: absolute; left: -10px; top: .52em; width: 4px; height: 4px; border-radius: 50%; background: var(--violet-ink); }
+body { padding-left: 4mm; }
+h2 { margin-left: -15px; }
+.window { margin-left: -4mm; width: calc(100% + 4mm); }
+h2 .chev { margin-right: 1px; }
+.skills { display: block; }
+.skill { margin: 1.5px 0; }
+.skill .label { font: 500 8.6pt/1.4 var(--mono); color: var(--teal-ink); }
+.skill b { font-weight: 600; }
+.pubs .venue { margin-left: 2px; }
+
+/* v4: stronger hierarchy */
+section { margin-top: 20px; }
+section:first-of-type { margin-top: 14px; }
+h2 { margin-bottom: 8px; }
+.role { margin-top: 18px; }
+.role:first-of-type { margin-top: 2px; }
+.org { font-size: 12.5pt; letter-spacing: -.005em; }
+.where { font-size: 8.8pt; }
+.title { font-size: 10pt; font-weight: 600; }
+.row + .row { margin-top: 1px; }
+.proj { margin: 11px 0 4px; gap: 9px; align-items: center; }
+.proj b { font: 700 8.6pt/1 var(--mono); color: var(--violet-ink); background: #efebff;
+  padding: 3px 6px 3px; margin-left: -6px; border-radius: 4px; letter-spacing: .02em; }
+.proj-meta { font-size: 8.8pt; }
+.detail li { color: #3a3a40; line-height: 1.38; margin: 1px 0 2.5px; }
+.detail li b { color: var(--ink); font-weight: 600; }
+.summary li b { font-weight: 600; }
+.role > ul.detail:first-of-type { margin-top: 6px; }
+.pubs li { margin: 0 0 6px; }
+.awards li { margin: 0 0 4px; }
+
+/* v5: logos row, smaller contact, one-line publications */
+.worked { margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font: 400 8.8pt/1.4 var(--mono); color: #e6e6e6; }
+.worked .wl { color: #a3a3a3; }
+.co { display: inline-flex; align-items: center; gap: 6px; }
+.co img { display: block; opacity: .95; }
+.lg-m { height: 11px; } .lg-e { height: 12px; } .lg-n { width: 34px; }
+.contact { margin-top: 9px; padding-top: 7px; font-size: 7.6pt; color: #c9c9c9; }
+.contact .sep { padding: 0 4px; }
+.pubs li { white-space: nowrap; margin: 0 0 3px; font-size: 8.5pt; letter-spacing: -.005em; }
+.pubs .auth { display: inline; font-size: 8.1pt; color: var(--dim); }
+.pubs .auth b { font-weight: 600; color: var(--ink); }
+.pubs .venue { font-size: 7.8pt; margin-left: 2px; }
+.pubs .award { font-size: 8.2pt; margin-left: 3px; }
+</style>
+</head>
+<body>
+
+<header class="window">
+  <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="term">
+    <div class="prompt"><span class="chev" aria-hidden="true"></span><h1>Àlex R. Atrio, PhD</h1></div>
+    <p class="headline">Applied AI Project Lead | LLMs and Agentic Systems</p>
+    <p class="tagline"><b>AI, end to end:</b> research ▸ training ▸ evaluation ▸ agents ▸ product</p>
+    <p class="worked"><span class="wl">Worked with:</span><span class="co"><img src="logos/mistralai-w.svg" alt="" class="lg-m">Mistral AI</span><span class="co"><img src="logos/esa-w.svg" alt="" class="lg-e">European Space Agency</span><span class="co"><img src="logos/nasa-w.svg" alt="" class="lg-n">NASA</span></p>
+    <p class="contact"><a href="mailto:alexratrio@gmail.com">alexratrio@gmail.com</a><span class="sep">|</span><a href="https://alexratrio.github.io">alexratrio.github.io</a><span class="sep">|</span><a href="https://github.com/AlexRAtrio">github.com/AlexRAtrio</a><span class="sep">|</span><a href="https://www.linkedin.com/in/alexratrio">linkedin.com/in/alexratrio</a><span class="sep">|</span>Rome, Italy</p>
+  </div>
+</header>
+
+<section>
+  <h2><span class="chev" aria-hidden="true"></span>Summary</h2>
+  <ul class="summary">
+    <li><b>PhD in NLP (EPFL)</b> with 6+ years across applied LLM and AI research and delivery.</li>
+    <li><b>Leading EVE</b>, a €2M European Space Agency project: an open-source LLM and agentic platform with 400 users.</li>
+    <li><b>Full LLM stack:</b> continued pre-training, instruction fine-tuning, alignment, RAG and evaluation.</li>
+    <li><b>Agentic systems:</b> LangGraph workflows, MCP tool registry and A2A <span class="nw">multi-agent</span> orchestration.</li>
+    <li><b>Project management:</b> €2M budget, team of 5 engineers, stakeholder coordination.</li>
+    <li><b>Publications and grants:</b> ACL, EACL, EAMT, MT Summit; winning compute and research grants (EuroHPC, ESA, EU).</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="chev" aria-hidden="true"></span>Skills</h2>
+  <div class="skills">
+    <p class="skill"><span class="label">Focus:</span> LLMs, AI Agents, Model Reliability, Low-Resource NLP, Machine Translation, Fine-Tuning, RAG, Domain Adaptation</p>
+    <p class="skill"><span class="label">Toolkit:</span> Python, PyTorch, Hugging Face, LangChain, LangGraph, MCP, Qdrant, RunPod, Git, Prolog, LaTeX</p>
+    <p class="skill"><span class="label">Management:</span> Project Management, Agile, Grant Development, Scientific Writing, Asana, Google Workspace</p>
+    <p class="skill"><span class="label">Languages:</span> English, French, Spanish, Catalan, Italian</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="chev" aria-hidden="true"></span>Experience</h2>
+
+  <div class="role">
+    <div class="row"><span class="org">Pi School</span><span class="where">Rome, Italy</span></div>
+    <div class="row"><span class="title">Project Lead, Senior Deep Learning Scientist</span><span class="date">2024 – Present</span></div>
+
+    <p class="proj"><b>EVE</b> <span class="proj-meta">Project lead · European Space Agency · 3 years, €2M</span></p>
+    <ul class="detail">
+      <li><b>Platform:</b> built an open-source LLM and agentic platform, grown to 400 users. Released weights, code and data; paper accepted as an oral at ACL 2026.</li>
+      <li><b>Model:</b> fine-tuned Mistral Small 3.2 (24B) on a 5.3B-token domain corpus (continued pre-training, instruction tuning, alignment); RAG with Qdrant and reranking; hallucination detection.</li>
+      <li><b>Orchestration and deployment:</b> LangGraph workflows with an MCP tool registry and A2A support for <span class="nw">multi-agent</span> tool use; serverless inference on RunPod.</li>
+      <li><b>Management:</b> mentoring and guiding 5 engineers, stakeholder discussions, budget oversight.</li>
+    </ul>
+
+    <p class="proj"><b>Videoloc</b> <span class="proj-meta">Project lead · FBK · 12 months, €150k</span></p>
+    <ul class="detail">
+      <li>Automatic subtitle generation with quality estimation.</li>
+    </ul>
+
+    <p class="proj"><b>DVPS</b> <span class="proj-meta">Senior Scientist · Horizon Europe · 4 years, €29M</span></p>
+    <ul class="detail">
+      <li>Multimodal foundation models.</li>
+    </ul>
+
+    <p class="proj"><b>Grant writing</b></p>
+    <ul class="detail">
+      <li>Contributor to several winning proposals, including Videoloc (FBK, €150k) and SatcomLLM (ESA, €400k).</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="row"><span class="org">HEIG-VD</span><span class="where">Lausanne, Switzerland</span></div>
+    <div class="row"><span class="title">Teaching Assistant</span><span class="date">2019 – 2023</span></div>
+    <ul class="detail">
+      <li>Final-year undergraduate NLP courses taught in French: guiding students and reviewing laboratory work.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="chev" aria-hidden="true"></span>Education</h2>
+
+  <div class="role">
+    <div class="row"><span class="org">École Polytechnique Fédérale de Lausanne (EPFL)</span><span class="where">Lausanne, Switzerland</span></div>
+    <div class="row"><span class="title">PhD in Natural Language Processing</span><span class="date">2019 – 2023</span></div>
+    <ul class="detail">
+      <li><b>Thesis:</b> <i>Regularization Techniques for Low-Resource Machine Translation.</i> Supervisor: Andrei Popescu-Belis.</li>
+      </ul>
+    <p class="proj"><b>Applied projects</b> <span class="proj-meta">with external partners</span></p>
+    <ul class="detail">
+      <li><b>Armasuisse, UNISUB:</b> end-to-end MT optimization through adaptive scheduling of training tasks.</li>
+      <li><b>Armasuisse, FamilyMT:</b> MT systems for closely related source languages.</li>
+      <li><b>SNSF Agora, CRPO:</b> development and deployment of an interactive poetry generation system.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="row"><span class="org">Universitat Pompeu Fabra and Universitat de Barcelona</span><span class="where">Barcelona, Spain</span></div>
+    <div class="row"><span class="title">Master's in Cognitive Science</span><span class="date">2017 – 2019</span></div>
+    <ul class="detail">
+      <li><b>Thesis:</b> <i>MT Reordering as Preprocessing for Cross-Lingual Sentiment Analysis.</i> Supervisors: Toni Badia and Jeremy Barnes.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="chev" aria-hidden="true"></span>Publications</h2>
+  <ul class="pubs">
+    <li><i>EVE: A Domain-Specific LLM Framework for Earth Intelligence.</i> <span class="auth"><b>Atrio</b> et al.</span> <span class="venue">ACL 2026</span></li>
+    <li><i>Optimizing the Training Schedule of Multilingual NMT Using Reinforcement Learning.</i> <span class="auth">Allemann, <b>Atrio</b> et al.</span> <span class="venue">MT Summit 2025</span></li>
+    <li><i>GPoeT: a Language Model Trained for Rhyme Generation on Synthetic Data.</i> <span class="auth">Popescu-Belis, <b>Atrio</b> et al.</span> <span class="venue">EACL 2023</span></li>
+    <li><i>On the Interaction of Regularization Factors in Low-Resource NMT.</i> <span class="auth"><b>Atrio</b>, Popescu-Belis</span> <span class="venue">EAMT 2022</span></li>
+    <li><i>Small Batch Sizes Improve Training of Low-Resource NMT.</i> <span class="auth"><b>Atrio</b>, Popescu-Belis</span> <span class="venue">ICON 2021</span></li>
+    <li><i>On the Effect of Word Order on Cross-Lingual Sentiment Analysis.</i> <span class="auth"><b>Atrio</b>, Badia, Barnes</span> <span class="venue">SEPLN 2019</span> <b class="award">Best Paper Award</b></li>
+  </ul>
+  <p class="note">Full list on Google Scholar. <b>Scientific Committee</b> member for the NASA/ESA workshop on AI foundation models and for LPS25. <b>Reviewer</b> for ACL, EMNLP, EACL and EAMT.</p>
+</section>
+
+<section>
+  <h2><span class="chev" aria-hidden="true"></span>Awards and Grants</h2>
+  <ul class="awards">
+    <li><span class="venue">EuroHPC 2025</span> · <b>Principal Investigator:</b> 3,500 node-hours (about €31,000) on the MareNostrum 5 supercomputer.</li>
+    <li><span class="venue">RunPod 2024</span> · <b>Principal Investigator:</b> Startup and Research Grant, €3,000 in compute credits.</li>
+    <li><span class="venue">SEPLN 2019</span> · <b>Best Paper Award</b> (first author), on word order in cross-lingual sentiment analysis.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="chev" aria-hidden="true"></span>Interests</h2>
+  <p class="interests">State-of-the-art technology projects · growth and responsibility · open, friendly and agile teams · a balance between applied work and scientific research.</p>
+  <p class="note">References available upon request.</p>
+</section>
+
+</body>
+</html>
