@@ -35,6 +35,12 @@
     - { label: GPoeT, url: "https://aclanthology.org/2023.latechclfl-1.2/" }
     - { label: LREC paper, url: "https://aclanthology.org/2022.lrec-1.377/" }
     - { label: talk, url: "https://www.youtube.com/watch?v=bnwfk3binGE" }
+- name: trackdigger
+  title: TrackDigger
+  text: Turns YouTube playlists and long mixes into a tidy offline MP3 library, tagged and filed by artist and album with covers, synced to your phone, with recommendations you approve. Local web UI and an MCP server.
+  tags: [tool, Python, music, MCP]
+  links:
+    - { label: code, url: "https://github.com/AlexRAtrio/trackdigger" }
 - name: graywell
   title: Graywell
   text: A real-time pixel-art horde defence game in Godot 4, where the raiders can lose their nerve.
