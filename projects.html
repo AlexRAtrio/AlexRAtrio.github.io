@@ -13,7 +13,8 @@ window_title: "~/projects"
     <li>
       <div class="ph">
         <svg class="folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        <h2 class="{% if w.soon %}c{% else %}v{% endif %}">{{ w.name }}/{% if w.soon %} <span class="soon">coming soon</span>{% endif %}</h2>
+        {% assign first = w.links | first %}
+        <h2 class="{% if w.soon %}c{% else %}v{% endif %}">{% if first %}<a class="ptl" href="{{ first.url }}">{{ w.name }}/</a>{% else %}{{ w.name }}/{% endif %}{% if w.soon %} <span class="soon">coming soon</span>{% endif %}</h2>
       </div>
       <p>{{ w.text }}</p>
       <p class="tags">{% for t in w.tags %}<span>{{ t }}</span>{% endfor %}</p>

@@ -11,7 +11,7 @@
     - { label: paper, url: "https://aclanthology.org/2026.acl-industry.72/" }
 - name: hermes-local-stack
   title: hermes-local-stack
-  text: A local LLM on my own PC that Claude delegates web research and small code jobs to, over MCP, inside an isolated Docker sandbox, with a web console.
+  text: "A local research agent for any AI assistant: an open-weights model on my own PC, inside an isolated Docker sandbox, that Claude or any other MCP client can delegate web research and small code jobs to. With a web console."
   tags: [agents, MCP, local LLMs, Docker]
   links:
     - { label: code, url: "https://github.com/AlexRAtrio/hermes-local-stack" }

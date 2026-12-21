@@ -340,3 +340,71 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 .papers a.ptitle { color: #fff; text-decoration: underline; text-decoration-color: rgba(139,107,255,0.7); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .papers a.ptitle::after { content: " ↗"; color: var(--violet); font-size: 0.85em; }
 .papers a.ptitle:hover, .papers a.ptitle:focus-visible { color: var(--violet); text-decoration-color: var(--violet); }
+
+/* ================= Variant 1: clearer, more opaque, phone-first ================= */
+:root { --glass: rgba(22, 22, 24, 0.88); --link: #b8a4ff; }
+.window { border-color: rgba(255,255,255,0.18); }
+.titlebar { background: #2c2c2e; }
+
+/* One rule for every link in the content: violet, underlined, ↗ when it leaves the site */
+.term a:not(.app) { color: var(--link); text-decoration: underline; text-decoration-color: rgba(184,164,255,0.55); text-decoration-thickness: 1.5px; text-underline-offset: 4px; border-radius: 3px; }
+.term a:not(.app):hover, .term a:not(.app):focus-visible { color: #fff; background: rgba(139,107,255,0.28); text-decoration-color: #fff; }
+.term a[href^="http"]:not(.app)::after, .term a[href^="mailto"]:not(.app)::after { content: "\2009↗"; font-size: 0.8em; text-decoration: none; display: inline-block; }
+.dim a, .log a, .hero .dim a { color: var(--link); }
+.v { color: #fff; }
+
+/* Project titles are links now */
+.projects h2 a.ptl { color: #fff; }
+.projects h2 a.ptl:hover { color: #fff; }
+/* Project link buttons */
+.projects .plinks { gap: 10px; }
+.projects .plinks a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px; border: 1px solid rgba(184,164,255,0.6); border-radius: 999px; text-decoration: none; font-size: 14px; }
+.projects .plinks a::after { content: "\2009↗"; }
+.projects .plinks a + a { margin-left: 0; }
+/* Tags are labels, not links: grey, no violet */
+.projects .tags span { background: transparent; border: 1px solid rgba(255,255,255,0.18); color: var(--faint); }
+.projects li { background: rgba(255,255,255,0.045); }
+
+/* Papers: title link white with violet underline already; make venue/year clearly plain */
+.papers a.ptitle { color: #fff; }
+.papers a.ptitle::after { content: "\2009↗"; }
+
+/* Text links row on the About page, shown on phones where the dock gets small */
+.mlinks { display: none; }
+
+@media (max-width: 720px) {
+  body.os-mac { padding: 0 0 72px; }
+  .menubar { display: none; }
+  .window { min-height: calc(100vh - 72px); transform: none !important; }
+  .titlebar { padding: 12px 14px; }
+  .titlebar .lights { display: none; }
+  .titlebar .back { margin-left: 0; padding: 8px 12px; }
+  .titlebar-name { text-align: right; }
+  .term { padding: 28px 18px 32px; gap: 36px; }
+  h1 { font-size: 34px; }
+  .hero .bio { font-size: 16px; line-height: 1.7; }
+  .tagline-path { font-size: 15px; }
+  .mlinks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px !important; }
+  .mlinks a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid rgba(184,164,255,0.55); border-radius: 999px; text-decoration: none !important; font-size: 15px; }
+  /* Dock becomes a tab bar: four big, labelled tabs */
+  .os-mac .dock { left: 0; right: 0; bottom: 0; transform: none; max-width: none; justify-content: space-around; gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-radius: 0; border-width: 1px 0 0; background: rgba(20,20,22,0.96); overflow: visible; }
+  .dock .app[href^="http"], .dock .app[href^="mailto"], .dock .divider, .dock .min-thumb { display: none !important; }
+  .dock .app { flex: 1; min-height: 52px; justify-content: center; }
+  .dock .tile.i, .dock .tile { width: 30px; height: 30px; }
+  .dock .lbl { font-size: 11px; color: var(--dim); }
+  .dock .app.active .lbl { color: #fff; }
+  .os-mac .dock .app.active::before { display: none; }
+  .dock .app:hover .tile, .dock .app:focus-visible .tile { transform: none; }
+  /* Papers: one card per paper instead of a table */
+  .papers thead { display: none; }
+  .papers tr { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .papers th, .papers td { border: 0; padding: 0; }
+  .papers .y { order: 0; width: auto; font-size: 13px; }
+  .papers .venue { display: block !important; order: 1; width: auto; font-size: 13px; }
+  .papers tbody th { order: 2; padding-top: 4px; font-size: 16px; }
+  .term .shell { display: none; }
+  .projects li { padding: 18px; }
+  .projects h2 { font-size: 19px; }
+}
+.term .projects .plinks a::after, .term .papers .plinks a::after { content: none; }
+.term .mlinks a, .term .projects .plinks a { border-radius: 999px; }
