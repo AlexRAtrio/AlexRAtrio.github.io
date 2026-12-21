@@ -2,7 +2,7 @@
 # Links after the title: one of pdf or arxiv, then code, models, video. Only public code.
 - year: 2026
   title: "EVE: A Domain-Specific LLM Framework for Earth Intelligence"
-  venue: ACL Industry
+  venue: ACL
   url: https://aclanthology.org/2026.acl-industry.72/
   pdf: https://aclanthology.org/2026.acl-industry.72.pdf
   code: https://github.com/eve-esa
@@ -16,7 +16,6 @@
   home: true
 - year: 2024
   title: Can the Variation of Model Weights be used as a Criterion for Self-Paced Multilingual NMT?
-  short: Model Weight Variation as a Criterion for Self-Paced Multilingual NMT
   venue: arXiv
   url: https://arxiv.org/abs/2410.04147
   pdf: https://arxiv.org/pdf/2410.04147
@@ -24,7 +23,7 @@
   home: true
 - year: 2023
   title: Regularization Techniques for Low-Resource Machine Translation
-  venue: PhD thesis, EPFL
+  venue: Thesis
   url: http://infoscience.epfl.ch/record/305932
   code: https://github.com/AlexRAtrio/phd
   home: true
@@ -36,7 +35,7 @@
   code: https://github.com/AlexRAtrio/phd/tree/main/simplified-pipeline
 - year: 2023
   title: "GPoeT: a Language Model Trained for Rhyme Generation on Synthetic Data"
-  venue: LaTeCH-CLfL
+  venue: EACL
   url: https://aclanthology.org/2023.latechclfl-1.2/
   pdf: https://aclanthology.org/2023.latechclfl-1.2.pdf
   code: https://github.com/heig-iict-ida/crpo
@@ -61,19 +60,18 @@
   home: true
 - year: 2021
   title: The IICT-Yverdon System for the WMT 2021 Unsupervised MT and Very Low Resource Supervised MT Task
-  short: The IICT-Yverdon System for WMT 2021 Unsupervised and Very Low Resource MT
   venue: WMT
   url: https://aclanthology.org/2021.wmt-1.103/
   pdf: https://aclanthology.org/2021.wmt-1.103.pdf
   code: https://github.com/AlexRAtrio/phd/tree/main/wmt21
 - year: 2020
   title: "Interactive Poem Generation: when Language Models support Human Creativity"
-  venue: SwissText (talk)
+  venue: SwissText
   url: https://www.youtube.com/watch?v=bnwfk3binGE
   code: https://github.com/heig-iict-ida/crpo
 - year: 2020
   title: Création Poétique Assistée par Ordinateur (CPAO)
-  venue: HEIG-VD (talk)
+  venue: HEIG-VD
   code: https://github.com/heig-iict-ida/crpo
 - year: 2019
   title: On the Effect of Word Order on Cross-lingual Sentiment Analysis

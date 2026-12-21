@@ -417,8 +417,8 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 /* Papers: one line each; links in their own column */
 .papers { table-layout: fixed; }
 .papers .y { width: 58px; }
-.papers .venue { width: 165px; }
-.papers .more { width: 160px; }
+.papers .venue { width: 110px; }
+.papers .more { width: 150px; }
 .papers th, .papers td { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 18px; }
 .papers .more .plinks { margin-left: 0; display: inline-flex; gap: 10px; }
 .papers a.ptitle::after { content: none; }
@@ -428,3 +428,5 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
   .papers .more { order: 3; width: auto; padding-top: 4px; }
   .papers .more:empty, .papers .more:has(.plinks:empty) { display: none; }
 }
+.papers .more .plinks { gap: 0; color: var(--link); }
+.papers .more .plinks i { font-style: normal; color: var(--faint); padding: 0 6px; }
