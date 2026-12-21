@@ -20,6 +20,7 @@
   venue: arXiv
   url: https://arxiv.org/abs/2410.04147
   pdf: https://arxiv.org/pdf/2410.04147
+  code: https://github.com/AlexRAtrio/phd/tree/main/multilingual-scheduling
   home: true
 - year: 2023
   title: Regularization Techniques for Low-Resource Machine Translation
@@ -67,12 +68,12 @@
   code: https://github.com/AlexRAtrio/phd/tree/main/wmt21
 - year: 2020
   title: "Interactive Poem Generation: when Language Models support Human Creativity"
-  venue: SwissText-KONVENS (talk)
+  venue: SwissText (talk)
   url: https://www.youtube.com/watch?v=bnwfk3binGE
   code: https://github.com/heig-iict-ida/crpo
 - year: 2020
   title: Création Poétique Assistée par Ordinateur (CPAO)
-  venue: HEIG-VD seminar (talk)
+  venue: HEIG-VD (talk)
   code: https://github.com/heig-iict-ida/crpo
 - year: 2019
   title: On the Effect of Word Order on Cross-lingual Sentiment Analysis

@@ -417,7 +417,7 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 /* Papers: one line each; links in their own column */
 .papers { table-layout: fixed; }
 .papers .y { width: 58px; }
-.papers .venue { width: 250px; }
+.papers .venue { width: 165px; }
 .papers .more { width: 160px; }
 .papers th, .papers td { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 18px; }
 .papers .more .plinks { margin-left: 0; display: inline-flex; gap: 10px; }
