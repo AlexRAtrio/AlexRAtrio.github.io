@@ -8,7 +8,7 @@
       <td class="y c">{{ p.year }}</td>
       <th scope="row" class="pt">{% assign main = p.pdf | default: p.arxiv | default: p.url %}{% assign t = p.short | default: p.title %}{% if main %}<a class="ptitle" href="{{ main }}" title="{{ p.title | escape }}">{{ t }}</a>{% else %}<span title="{{ p.title | escape }}">{{ t }}</span>{% endif %}</th>
       <td class="venue dim">{{ p.venue }}</td>
-      <td class="more">{% assign n = 0 %}{% for k in kinds %}{% if p[k] %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% if n > 0 %}<span class="plinks">[{% assign i = 0 %}{% for k in kinds %}{% if p[k] %}{% if i > 0 %}<i>·</i>{% endif %}<a class="code" href="{{ p[k] }}">{{ k }}</a>{% assign i = i | plus: 1 %}{% endif %}{% endfor %}]</span>{% endif %}</td>
+      <td class="more">{% for k in kinds %}{% if p[k] %}<a class="code" href="{{ p[k] }}">[{{ k }}]</a>{% endif %}{% endfor %}</td>
     </tr>
     {% endfor %}
   </tbody>

@@ -430,3 +430,8 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 }
 .papers .more .plinks { gap: 0; color: var(--link); }
 .papers .more .plinks i { font-style: normal; color: var(--faint); padding: 0 6px; }
+/* Paper links stacked one per line, so the column stays narrow */
+.papers .more { width: 92px; }
+.papers td.more a { display: block; width: fit-content; }
+.papers td.more a + a { margin-top: 4px; }
+@media (max-width: 720px) { .papers td.more { display: flex; gap: 12px; } .papers td.more:empty { display: none; } .papers td.more a + a { margin-top: 0; } }
