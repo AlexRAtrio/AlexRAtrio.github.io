@@ -1,0 +1,154 @@
+---
+layout: desk
+app: desktop
+title: Àlex R. Atrio (desktop preview)
+permalink: /desktop-preview/
+sitemap: false
+noindex: true
+---
+{% assign a = site.author %}
+<div class="wall" aria-hidden="true"></div>
+
+<header class="menubar">
+  <button class="mb-logo" data-open="about" aria-label="About Àlex">À</button>
+  <b class="mb-app" id="mb-app">Finder</b>
+  <nav class="mb-menu" aria-label="Sections">
+    <button data-open="about">About</button>
+    <button data-open="projects">Projects</button>
+    <button data-open="papers">Papers</button>
+    <button data-open="terminal">Terminal</button>
+    <a href="{{ '/assets/pdf/AlexRAtrio_CV.pdf' | relative_url }}">CV</a>
+  </nav>
+  <span class="mb-sp"></span>
+  <button class="mb-search" data-spot aria-label="Search (⌘K)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+  <span class="mb-clock" id="clock"></span>
+</header>
+
+<!-- Phone home screen -->
+<section class="home" aria-label="Home">
+  <div class="home-card">
+    <img src="{{ '/assets/img/portrait.jpg' | relative_url }}" alt="">
+    <div><b>Àlex R. Atrio</b><span>AI, end to end</span></div>
+  </div>
+  <div class="home-grid">
+    <button data-open="about"><i class="ic ic-notes"></i>About</button>
+    <button data-open="projects"><i class="ic ic-finder"></i>Projects</button>
+    <button data-open="papers"><i class="ic ic-papers"></i>Papers</button>
+    <button data-open="terminal"><i class="ic ic-term"></i>Terminal</button>
+    <a href="{{ '/assets/pdf/AlexRAtrio_CV.pdf' | relative_url }}"><i class="ic ic-cv"></i>CV</a>
+    <a href="https://github.com/{{ a.github }}"><i class="ic ic-gh"></i>GitHub</a>
+    <a href="https://scholar.google.com/citations?user={{ a.scholar }}"><i class="ic ic-scholar"></i>Scholar</a>
+    <a href="https://www.linkedin.com/in/{{ a.linkedin }}"><i class="ic ic-li"></i>LinkedIn</a>
+    <a href="mailto:{{ a.email }}"><i class="ic ic-mail"></i>Email</a>
+  </div>
+</section>
+
+<!-- Desktop icons -->
+<div class="icons" aria-label="Desktop">
+  <button class="dicon" data-open="about"><i class="ic ic-txt"></i><span>about.txt</span></button>
+  <button class="dicon" data-open="projects"><i class="ic ic-folder"></i><span>Projects</span></button>
+  <button class="dicon" data-open="papers"><i class="ic ic-folder"></i><span>Papers</span></button>
+  <a class="dicon" href="{{ '/assets/pdf/AlexRAtrio_CV.pdf' | relative_url }}"><i class="ic ic-pdf"></i><span>AlexRAtrio_CV.pdf</span></a>
+  <button class="dicon" data-open="photo"><i class="ic ic-jpg" style="background-image:url({{ '/assets/img/portrait.jpg' | relative_url }})"></i><span>alex.jpg</span></button>
+</div>
+
+<!-- Notes: about, news, contact -->
+<article class="win" id="w-about" data-app="about" data-title="Notes" aria-label="About">
+  <header class="wt"><span class="lights"><button data-act="close" aria-label="Close"></button><button data-act="min" aria-label="Minimize"></button><button data-act="max" aria-label="Zoom"></button></span><button class="back" data-act="close">‹ Home</button><b>Notes</b></header>
+  <div class="notes">
+    <aside class="side">
+      <button class="on" data-note="n-about"><b>About me</b><span>AI, end to end</span></button>
+      <button data-note="n-news"><b>News</b><span>{% assign news = site.news | sort: "date" | reverse %}{{ news.first.date | date: "%b %Y" }}</span></button>
+      <button data-note="n-contact"><b>Contact</b><span>email, GitHub, Scholar</span></button>
+    </aside>
+    <div class="note-body">
+      <section id="n-about" class="note">
+        <h1>Àlex R. Atrio</h1>
+        <p class="lede">AI, end to end: research ▸ training ▸ evaluation ▸ agents ▸ product.</p>
+        <p>Senior Deep Learning Scientist and project lead at <a href="https://picampus-school.com/">Pi School</a>, Rome.</p>
+        <p>I lead <a href="https://eve.philab.esa.int/">EVE</a>, an open-source multi-agent platform built with ESA Φ-lab in collaboration with Mistral.</p>
+        <p>PhD in NLP at <a href="http://infoscience.epfl.ch/record/305932">EPFL</a>.</p>
+        <p class="chips"><button class="chip" data-open="projects">Projects</button><button class="chip" data-open="papers">Papers</button><a class="chip" href="{{ '/assets/pdf/AlexRAtrio_CV.pdf' | relative_url }}">CV (pdf)</a></p>
+      </section>
+      <section id="n-news" class="note" hidden>
+        <h1>News</h1>
+        <ul class="news">{% for item in news limit: 10 %}
+          <li><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time><span>{% if item.short %}{{ item.short | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}{{ item.content | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</span></li>{% endfor %}
+        </ul>
+      </section>
+      <section id="n-contact" class="note" hidden>
+        <h1>Contact</h1>
+        <ul class="contact">
+          <li><span>Email</span><a href="mailto:{{ a.email }}">{{ a.email }}</a></li>
+          <li><span>GitHub</span><a href="https://github.com/{{ a.github }}">github.com/{{ a.github }}</a></li>
+          <li><span>Scholar</span><a href="https://scholar.google.com/citations?user={{ a.scholar }}">Google Scholar</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/{{ a.linkedin }}">linkedin.com/in/{{ a.linkedin }}</a></li>
+          <li><span>CV</span><a href="{{ '/assets/pdf/AlexRAtrio_CV.pdf' | relative_url }}">AlexRAtrio_CV.pdf</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</article>
+
+<!-- Finder: projects -->
+<article class="win" id="w-projects" data-app="projects" data-title="Finder" aria-label="Projects">
+  <header class="wt"><span class="lights"><button data-act="close" aria-label="Close"></button><button data-act="min" aria-label="Minimize"></button><button data-act="max" aria-label="Zoom"></button></span><button class="back" data-act="close">‹ Home</button><b>Projects</b></header>
+  <div class="finder">
+    <aside class="side fside">
+      <small>Favourites</small>
+      <button class="on" data-open="projects">Projects</button>
+      <button data-open="papers">Papers</button>
+      <button data-open="about">About</button>
+      <small>Elsewhere</small>
+      <a href="https://github.com/{{ a.github }}">GitHub</a>
+      <a href="https://scholar.google.com/citations?user={{ a.scholar }}">Scholar</a>
+    </aside>
+    <div class="grid" id="pgrid" role="listbox" aria-label="Projects"></div>
+    <div class="ql" id="ql" aria-live="polite"></div>
+  </div>
+</article>
+
+<!-- Finder: papers (list view) -->
+<article class="win" id="w-papers" data-app="papers" data-title="Finder" aria-label="Papers">
+  <header class="wt"><span class="lights"><button data-act="close" aria-label="Close"></button><button data-act="min" aria-label="Minimize"></button><button data-act="max" aria-label="Zoom"></button></span><button class="back" data-act="close">‹ Home</button><b>Papers</b></header>
+  <div class="plist">
+    <div class="ph"><span>Name</span><span>Venue</span><span>Year</span></div>
+    <ul id="papers"></ul>
+  </div>
+</article>
+
+<!-- Terminal -->
+<article class="win term" id="w-terminal" data-app="terminal" data-title="Terminal" aria-label="Terminal">
+  <header class="wt"><span class="lights"><button data-act="close" aria-label="Close"></button><button data-act="min" aria-label="Minimize"></button><button data-act="max" aria-label="Zoom"></button></span><button class="back" data-act="close">‹ Home</button><b>alex — -zsh</b></header>
+  <div class="tbody" id="tbody"><div id="tout"></div><label class="tline"><span class="pr"><b class="g">➜</b>  <b class="c">~</b></span><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></label></div>
+</article>
+
+<!-- Preview: photo -->
+<article class="win photo" id="w-photo" data-app="photo" data-title="Preview" aria-label="Photo">
+  <header class="wt"><span class="lights"><button data-act="close" aria-label="Close"></button><button data-act="min" aria-label="Minimize"></button><button data-act="max" aria-label="Zoom"></button></span><button class="back" data-act="close">‹ Home</button><b>alex.jpg</b></header>
+  <img src="{{ '/assets/img/portrait.jpg' | relative_url }}" alt="Àlex R. Atrio">
+</article>
+
+<!-- Spotlight -->
+<div class="spot" id="spot" hidden>
+  <div class="spot-box" role="dialog" aria-label="Search">
+    <label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="spot-in" placeholder="Search projects, papers, links" autocomplete="off"></label>
+    <ul id="spot-res"></ul>
+  </div>
+</div>
+
+<!-- Dock -->
+<nav class="dock" aria-label="Dock">
+  <button data-open="about" data-label="About"><i class="ic ic-notes"></i></button>
+  <button data-open="projects" data-label="Projects"><i class="ic ic-finder"></i></button>
+  <button data-open="papers" data-label="Papers"><i class="ic ic-papers"></i></button>
+  <button data-open="terminal" data-label="Terminal"><i class="ic ic-term"></i></button>
+  <span class="dsep"></span>
+  <a href="https://github.com/{{ a.github }}" data-label="GitHub ↗"><i class="ic ic-gh"></i></a>
+  <a href="https://scholar.google.com/citations?user={{ a.scholar }}" data-label="Scholar ↗"><i class="ic ic-scholar"></i></a>
+  <a href="https://www.linkedin.com/in/{{ a.linkedin }}" data-label="LinkedIn ↗"><i class="ic ic-li"></i></a>
+  <a href="mailto:{{ a.email }}" data-label="Email"><i class="ic ic-mail"></i></a>
+  <span class="dsep"></span>
+  <a href="{{ '/assets/pdf/AlexRAtrio_CV.pdf' | relative_url }}" data-label="CV (pdf)"><i class="ic ic-cv"></i></a>
+</nav>
+<p class="credit">{{ site.background_credit }}</p>
