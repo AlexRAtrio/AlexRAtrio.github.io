@@ -16,6 +16,7 @@
   home: true
 - year: 2024
   title: Can the Variation of Model Weights be used as a Criterion for Self-Paced Multilingual NMT?
+  short: Model Weight Variation as a Criterion for Self-Paced Multilingual NMT
   venue: arXiv
   url: https://arxiv.org/abs/2410.04147
   pdf: https://arxiv.org/pdf/2410.04147
@@ -59,6 +60,7 @@
   home: true
 - year: 2021
   title: The IICT-Yverdon System for the WMT 2021 Unsupervised MT and Very Low Resource Supervised MT Task
+  short: The IICT-Yverdon System for WMT 2021 Unsupervised and Very Low Resource MT
   venue: WMT
   url: https://aclanthology.org/2021.wmt-1.103/
   pdf: https://aclanthology.org/2021.wmt-1.103.pdf
@@ -70,7 +72,7 @@
   code: https://github.com/heig-iict-ida/crpo
 - year: 2020
   title: Création Poétique Assistée par Ordinateur (CPAO)
-  venue: IICT / HEIG-VD seminar (talk)
+  venue: HEIG-VD seminar (talk)
   code: https://github.com/heig-iict-ida/crpo
 - year: 2019
   title: On the Effect of Word Order on Cross-lingual Sentiment Analysis

@@ -408,3 +408,23 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 }
 .term .projects .plinks a::after, .term .papers .plinks a::after { content: none; }
 .term .mlinks a, .term .projects .plinks a { border-radius: 999px; }
+
+/* v1 round 2: the tagline is plain text (grey, no bold, grey arrows) so it can't read as tabs */
+.tagline-path, .tagline-path b, .tagline-path span { color: var(--faint); font-weight: 400; }
+.tagline-path i { color: rgba(255,255,255,0.3); }
+.tagline-path { font-size: 17px; }
+
+/* Papers: one line each; links in their own column */
+.papers { table-layout: fixed; }
+.papers .y { width: 58px; }
+.papers .venue { width: 250px; }
+.papers .more { width: 160px; }
+.papers th, .papers td { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 18px; }
+.papers .more .plinks { margin-left: 0; display: inline-flex; gap: 10px; }
+.papers a.ptitle::after { content: none; }
+@media (max-width: 720px) {
+  .papers { table-layout: auto; }
+  .papers th, .papers td { white-space: normal; overflow: visible; }
+  .papers .more { order: 3; width: auto; padding-top: 4px; }
+  .papers .more:empty, .papers .more:has(.plinks:empty) { display: none; }
+}
