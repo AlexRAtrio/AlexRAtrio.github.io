@@ -60,6 +60,7 @@
   home: true
 - year: 2021
   title: The IICT-Yverdon System for the WMT 2021 Unsupervised MT and Very Low Resource Supervised MT Task
+  short: The IICT-Yverdon System for WMT 2021 Unsupervised and Very Low Resource Supervised MT
   venue: WMT
   url: https://aclanthology.org/2021.wmt-1.103/
   pdf: https://aclanthology.org/2021.wmt-1.103.pdf

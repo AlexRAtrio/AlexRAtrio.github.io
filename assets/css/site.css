@@ -435,3 +435,12 @@ body.zoomed.os-mac { padding: 28px 0 96px; }
 .papers td.more a { display: block; width: fit-content; }
 .papers td.more a + a { margin-top: 4px; }
 @media (max-width: 720px) { .papers td.more { display: flex; gap: 12px; } .papers td.more:empty { display: none; } .papers td.more a + a { margin-top: 0; } }
+/* Larger paper text; narrower gutters and side columns so titles still fit on one line */
+@media (min-width: 721px) {
+  .term:has(.papers) { padding-left: 36px; padding-right: 36px; }
+  .papers td, .papers tbody th { font-size: clamp(14px, 1.29vw, 16.5px); padding-right: 8px; }
+  .papers .y { width: 54px; }
+  .papers .venue { width: 100px; }
+  .papers .more { width: 94px; }
+  .papers .more a { font-size: 15px; }
+}

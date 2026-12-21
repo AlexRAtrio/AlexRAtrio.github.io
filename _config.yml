@@ -34,6 +34,10 @@ exclude:
   - README.md
   - vendor
   - node_modules
+  # macOS desktop variant: kept in the repo, not built or served
+  - desktop-preview.html
+  - assets/css/desk.css
+  - assets/js/desk.js
 
 # Shown in the footer. Set it to match the background image you use.
 background_credit: "Background: Rome, 14 Feb 2024. Contains modified Copernicus Sentinel data 2024"
